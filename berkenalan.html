@@ -11,7 +11,12 @@
   <style>
     :root{--ink:#26335d;--blue:#dff4ff;--purple:#8e70e9;--pink:#ff86b6;--mint:#b8f4d9;--yellow:#ffda69;--line:#dce3f2}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body,button,input,textarea,select{font-family:"Nunito",sans-serif}body{margin:0;color:var(--ink);background:radial-gradient(circle at 8% 8%,#fff1b9 0 9%,transparent 25%),radial-gradient(circle at 92% 15%,#efdfff 0 10%,transparent 29%),linear-gradient(145deg,#dcf5ff,#f7f1ff 55%,#e8fff4);min-height:100vh}button,input,textarea,select{font-size:1rem}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #6545d0;outline-offset:3px}.shell{max-width:1040px;margin:auto;padding:25px 20px 70px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:32px}.brand{font-weight:900;color:#5d48bd;letter-spacing:.03em}.badge{background:white;border-radius:50px;padding:9px 16px;font-weight:800;box-shadow:0 5px 20px #7360a21a}.screen{display:none;animation:appear .45s ease both}.screen.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}.hero,.teacher-layout{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:28px;min-height:570px}.eyebrow{color:#7555d9;font-weight:900;text-transform:uppercase;letter-spacing:.13em;font-size:.85rem}.hero h1{font-size:clamp(2.7rem,6.2vw,5rem);line-height:1.03;margin:15px 0;color:#49389e;letter-spacing:-.055em}.subtitle{font-size:clamp(1.15rem,2.2vw,1.5rem);font-weight:900;color:#e2699b;margin:0 0 24px}.intro{font-size:1.08rem;line-height:1.8;white-space:pre-line;max-width:600px}.big-button,.secondary,.outline{border:0;border-radius:18px;padding:15px 25px;font-weight:900;min-height:55px;transition:transform .2s,box-shadow .2s}.big-button{background:linear-gradient(120deg,#7359e2,#9a6af0);color:white;box-shadow:0 9px 0 #5742b7,0 15px 26px #7764b642}.big-button:hover,.secondary:hover,.outline:hover{transform:translateY(-3px)}.big-button:disabled{opacity:.6;cursor:wait;transform:none}.secondary{background:#ffda69;color:#4a3972;box-shadow:0 6px 0 #e7b943}.outline{background:white;color:#5845b5;border:2px solid #d5cafd}.art{position:relative;min-height:430px;display:flex;align-items:center;justify-content:center}.art:before{content:"";position:absolute;height:92%;width:auto;max-width:100%;aspect-ratio:1;border-radius:44% 56% 51% 49%;background:linear-gradient(140deg,#badffb,#e4ccff 55%,#ffd9e6);transform:rotate(-12deg);box-shadow:0 25px 60px #7563be2b}.art svg{position:relative;width:min(100%,500px);filter:drop-shadow(0 16px 9px #59489b25);animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px)}}.spark{position:absolute;font-size:2rem;animation:twinkle 2.5s infinite alternate}.spark.one{top:8%;left:9%}.spark.two{right:3%;top:21%;animation-delay:.5s}.spark.three{bottom:9%;left:5%;animation-delay:1s}@keyframes twinkle{to{transform:rotate(20deg) scale(1.25)}}.card{background:#fffefa;border:2px solid #fff;border-radius:32px;box-shadow:0 20px 60px #7365a724;padding:clamp(22px,4vw,42px)}.teacher-card h2,.step-card h2,.review-card h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;color:#5140aa;margin:8px 0 14px}.teacher-card p{line-height:1.75}.facts{display:grid;gap:9px;margin:20px 0}.fact{background:#f4f0ff;border-radius:13px;padding:10px 14px}.fact strong{color:#5742b7}.teacher-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:25px}a.secondary{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.step-wrap{max-width:840px;margin:auto}.progress-head{display:flex;justify-content:space-between;gap:12px;font-weight:900;margin-bottom:11px}.progress-track{height:15px;background:white;border-radius:30px;overflow:hidden;border:2px solid #ded8f8}.progress-fill{height:100%;background:linear-gradient(90deg,#75daca,#8270eb,#f597bb);border-radius:30px;transition:width .4s}.steps-pips{display:flex;justify-content:space-between;gap:8px;margin:15px 0 25px;font-size:.82rem;font-weight:800}.steps-pips span{flex:1;text-align:center;padding:8px 4px;background:#ffffffa8;border-radius:10px}.steps-pips span.current{background:#6856cc;color:white}.step-card{margin-top:18px}.step-heading{display:flex;align-items:center;gap:17px;margin-bottom:23px}.step-icon{flex:none;width:68px;height:68px;border-radius:22px;background:#f2e9ff;display:grid;place-items:center;font-size:2.5rem}.step-heading p{margin:0;color:#63708a}.field{margin:0 0 23px}.field>label,.field>legend{display:block;font-weight:900;margin-bottom:9px;font-size:1.04rem}.field input[type=text],.field input[type=tel],.field input[type=time],.field select,textarea{width:100%;border:2px solid var(--line);border-radius:14px;background:#fbfcff;padding:14px 16px;color:var(--ink)}textarea{min-height:110px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#8e70e9}.hint{font-size:.85rem;color:#596981;margin-top:6px}.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.choice{display:flex;gap:10px;align-items:center;padding:12px 14px;min-height:52px;border:2px solid #e4e4f5;border-radius:14px;background:#fff;cursor:pointer;font-weight:700;transition:transform .2s,background .2s,border .2s}.choice:has(input:checked){background:#eee8ff;border-color:#8066df;transform:scale(1.015)}.choice input{accent-color:#7459d5;width:19px;height:19px;flex:none}.field fieldset{border:0;margin:0;padding:0;min-width:0}.conditional{margin-top:12px}.conditional[hidden]{display:none}.actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:31px}.error{color:#a82e5c;background:#fff0f5;border:1px solid #ffc0d5;border-radius:12px;padding:12px 15px;font-weight:800;margin:12px 0}.error[hidden],.status[hidden]{display:none}.review-list{display:grid;gap:19px}.review-group{background:#f7f5ff;border-radius:20px;padding:18px}.review-title{display:flex;justify-content:space-between;align-items:center;gap:10px}.review-title h3{margin:0;color:#5946b6}.edit-button{border:0;background:#e6ddff;color:#4e3ba0;border-radius:11px;padding:8px 13px;font-weight:900}.review-row{display:grid;grid-template-columns:minmax(150px,40%) 1fr;gap:10px;border-top:1px solid #e4e0f4;padding:10px 0;overflow-wrap:anywhere}.review-row:first-of-type{margin-top:10px}.review-row strong{font-weight:800}.status{padding:14px;border-radius:13px;font-weight:800;margin-top:20px}.status.fail{background:#fff0f3;color:#9f2852}.status.ok{background:#e1f9ed;color:#216c49}.success{text-align:center;max-width:750px;margin:25px auto}.success .art{min-height:270px;margin-bottom:22px;overflow:hidden}.success .art svg{max-width:330px}.success h2{font-size:clamp(2rem,5vw,3.2rem);color:#5140aa}.success-copy{white-space:pre-line;line-height:1.9;font-size:1.15rem}.confetti{position:fixed;top:-20px;width:10px;height:17px;pointer-events:none;animation:fall 3.8s linear forwards;z-index:5}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}@media(max-width:740px){.hero,.teacher-layout{grid-template-columns:1fr;min-height:0}.hero .art{order:-1;min-height:280px}.art{min-height:320px}.teacher-layout .art{min-height:270px}.choice-grid{grid-template-columns:1fr}.steps-pips{font-size:.68rem}.review-row{grid-template-columns:1fr;gap:2px}.shell{padding:18px 14px 50px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-  </style>
+  .req-note{margin:0 0 12px}.start-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}.start-row .secondary{margin:0}
+.field{position:relative}.field>label,.field>fieldset>legend{padding-right:42px}
+.speak-q{position:absolute;right:0;top:-2px;width:34px;height:34px;border-radius:50%;border:2px solid #d9cffa;background:#fff;color:#5b45b0;font-size:1rem;line-height:1;cursor:pointer;padding:0}
+.speak-q:hover,.speak-q:focus-visible{background:#efe9ff;border-color:#8e70e9}
+.req-star{color:#d6336c;font-weight:900;margin-left:3px}
+</style>
  </head>
  <body>
   <div class="shell">
@@ -30,7 +35,7 @@
        <p class="subtitle canva-text">Kenali Aku, Kenali Guruku, dan Mari Belajar Bersama!</p>
        <p class="intro canva-text">Halo, teman-teman hebat! 👋 Semester ini kita akan belajar dan berpetualang bersama. Sebelum memulai perjalanan, yuk kita saling mengenal! Ceritakan sedikit tentang dirimu agar Bu Guru bisa lebih mengenalmu.</p>
        <p><strong>Dengan sayang, BuGuru Titik 💜</strong></p>
-       <button id="start-button" type="button" class="big-button canva-button">MULAI PERKENALAN 🚀</button>
+       <div class="start-row"><button id="start-button" type="button" class="big-button canva-button">MULAI PERKENALAN 🚀</button><button id="listen-welcome" type="button" class="secondary canva-button">🔊 Dengarkan sapaan Bu Guru</button></div>
       </div>
       <div class="art" aria-label="Ilustrasi guru dan anak-anak tersenyum sedang berkenalan" role="img">
        <span class="spark one">⭐</span><span class="spark two">☁️</span><span class="spark three">📚</span>
@@ -90,6 +95,7 @@
       <div class="steps-pips canva-tabs">
        <span>🌟 Identitas</span><span>🏡 Kebiasaan</span><span>💛 Keluarga</span><span>📚 Sekolah</span>
       </div>
+      <p class="hint req-note">Semua pertanyaan wajib diisi ya (tanda <b>*</b>). Kalau ada yang tidak punya, tulis tanda minus (-).</p>
       <form id="student-form" novalidate>
        <div class="card step-card canva-card" data-step="0">
         <div class="step-heading">
@@ -116,7 +122,7 @@
          </fieldset>
         </div>
         <div class="field">
-         <label for="nomor_hp_siswa">5. Nomor HP siswa (jika punya)</label><input id="nomor_hp_siswa" name="nomor_hp_siswa" type="tel" inputmode="tel" autocomplete="tel" placeholder="Boleh dikosongkan">
+         <label for="nomor_hp_siswa">5. Nomor HP siswa</label><input id="nomor_hp_siswa" name="nomor_hp_siswa" type="tel" inputmode="tel" autocomplete="tel" placeholder="Kalau tidak punya HP, tulis tanda -" required>
         </div>
         <div class="field">
          <label for="nomor_hp_orang_tua_wali">6. Nomor HP orang tua/wali <span aria-label="wajib diisi">*</span></label><input id="nomor_hp_orang_tua_wali" name="nomor_hp_orang_tua_wali" type="tel" inputmode="tel" required placeholder="Contoh: 081234567890">
@@ -199,22 +205,11 @@
         </div>
        </div>
        <p id="form-error" class="error" role="alert" hidden></p>
+       <div id="form-status" class="status" role="status" aria-live="polite" hidden></div>
        <div class="actions">
         <button type="button" id="back-button" class="outline canva-button">← Kembali</button><button type="button" id="next-button" class="big-button canva-button">Lanjut →</button>
        </div>
       </form>
-     </div>
-    </section>
-    <section id="review" class="screen canva-section" aria-labelledby="review-title">
-     <div class="step-wrap card review-card canva-card">
-      <div class="eyebrow">✨ Hampir selesai!</div>
-      <h2 id="review-title">Periksa Ceritamu</h2>
-      <p>Yuk, lihat kembali jawabanmu. Kalau ada yang ingin diubah, ketuk tombol “Perbaiki”.</p>
-      <div id="review-list" class="review-list"></div>
-      <div id="review-status" class="status" role="status" aria-live="polite" hidden></div>
-      <div class="actions">
-       <button type="button" id="review-back" class="outline canva-button">← Kembali</button><button type="button" id="check-button" class="secondary canva-button">PERIKSA JAWABAN</button><button type="button" id="submit-button" class="big-button canva-button">KIRIM PERKENALANKU 🚀</button>
-      </div>
      </div>
     </section>
     <section id="success" class="screen canva-section" aria-labelledby="success-title">
@@ -243,14 +238,7 @@
   <script>
     const $=id=>document.getElementById(id);
     let step=0, sending=false, submitted=false;
-    const sections=['welcome','teacher','question-screen','review','success'];
-    const titles=['Identitas diri','Kebiasaan sehari-hari','Lingkungan keluarga','Kesukaan terhadap sekolah'];
-    const groups=[
-      [['Nama','nama_lengkap'],['Hobi','hobi'],['Cita-cita','cita_cita'],['Akses HP','akses_hp'],['Nomor HP siswa','nomor_hp_siswa'],['Nomor HP orang tua/wali','nomor_hp_orang_tua_wali']],
-      [['Kegiatan setelah sekolah','kegiatan_setelah_sekolah'],['Jam berapa biasanya kamu belajar di rumah?','waktu_belajar'],['Sebutkan teman paling dekat kamu di kelas.','teman_paling_dekat_di_kelas']],
-      [['Tinggal bersama siapa','tinggal_bersama_siapa']],
-      [['Kesukaan di sekolah','kesukaan_di_sekolah'],['Ketidaksukaan di sekolah','ketidaksukaan_di_sekolah'],['Mata pelajaran paling disukai','mata_pelajaran_paling_disukai'],['Mata pelajaran paling tidak disukai','mata_pelajaran_paling_tidak_disukai'],['Preferensi proses belajar','preferensi_proses_belajar'],['Lainnya preferensi belajar','lainnya_preferensi_belajar'],['Apa yang membuatmu semangat belajar','apa_yang_membuatmu_semangat_belajar']]
-    ];
+    const sections=['welcome','teacher','question-screen','success'];
     function options(container,name,values,multi=false){
       $(container).innerHTML=values.map((value,i)=>`<label class="choice"><input type="${multi?'checkbox':'radio'}" name="${name}" value="${value.replaceAll('"','&quot;')}" ${multi?'':'id="'+name+'-'+i+'"'}><span>${value}</span></label>`).join('');
     }
@@ -262,46 +250,231 @@
     options('suka-mapel-options','mata_pelajaran_paling_disukai',subjects);
     options('tidak-suka-mapel-options','mata_pelajaran_paling_tidak_disukai',subjects);
     options('preferensi-options','preferensi_proses_belajar',['Banyak permainan edukatif.','Belajar menggunakan video.','Belajar menggunakan komputer/laptop.','Belajar dengan praktik langsung.','Belajar sambil berdiskusi.','Belajar dalam kelompok.','Mendengarkan penjelasan guru.','Mengerjakan tantangan dan kuis.','Menggunakan layar sentuh PID','Lainnya'],true);
-    function show(id){sections.forEach(s=>$(s).classList.toggle('active',s===id));window.scrollTo({top:0,behavior:'smooth'});const heading=$(id).querySelector('h1,h2');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}}
-    function setStep(n){step=n;document.querySelectorAll('[data-step]').forEach(el=>el.hidden=Number(el.dataset.step)!==n);$('step-count').textContent=`Bagian ${n+1} dari 4`;$('percent').textContent=`${(n+1)*25}%`;$('progress-fill').style.width=`${(n+1)*25}%`;document.querySelector('.progress-track').setAttribute('aria-valuenow',(n+1)*25);document.querySelectorAll('.steps-pips span').forEach((el,i)=>el.classList.toggle('current',i===n));$('next-button').textContent=n===3?'Lihat Ringkasan →':'Lanjut →';$('form-error').hidden=true;show('question-screen')}
+    function show(id){sections.forEach(s=>$(s).classList.toggle('active',s===id));window.scrollTo({top:0,behavior:'smooth'});if(typeof panduan==='function'&&!(id==='question-screen'&&window.__tahanSuara))setTimeout(panduan,150);const heading=$(id).querySelector('h1,h2');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}}
+    function setStep(n){step=n;document.querySelectorAll('[data-step]').forEach(el=>el.hidden=Number(el.dataset.step)!==n);$('step-count').textContent=`Bagian ${n+1} dari 4`;$('percent').textContent=`${(n+1)*25}%`;$('progress-fill').style.width=`${(n+1)*25}%`;document.querySelector('.progress-track').setAttribute('aria-valuenow',(n+1)*25);document.querySelectorAll('.steps-pips span').forEach((el,i)=>el.classList.toggle('current',i===n));$('next-button').textContent=n===3?'KIRIM PERKENALANKU 🚀':'Lanjut →';$('form-error').hidden=true;$('form-status').hidden=true;show('question-screen')}
     function val(name){const el=document.querySelector(`[name="${name}"]`);return el&&el.value?el.value.trim():''}
     function checked(name){return [...document.querySelectorAll(`[name="${name}"]:checked`)].map(el=>el.value)}
     function record(){return {timestamp:new Date().toISOString(),id_pengiriman:crypto.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random().toString(36).slice(2)}`,nama_lengkap:val('nama_lengkap'),hobi:val('hobi'),cita_cita:val('cita_cita'),akses_hp:checked('akses_hp')[0]||'',nomor_hp_siswa:val('nomor_hp_siswa'),nomor_hp_orang_tua_wali:val('nomor_hp_orang_tua_wali'),kegiatan_setelah_sekolah:val('kegiatan_setelah_sekolah'),waktu_belajar:val('waktu_belajar'),teman_paling_dekat_di_kelas:val('teman_paling_dekat_di_kelas'),jam_belajar_spesifik:'',tinggal_bersama_siapa:checked('tinggal_bersama_siapa').join(', '),lainnya_keluarga:'',kesukaan_di_sekolah:val('kesukaan_di_sekolah'),ketidaksukaan_di_sekolah:val('ketidaksukaan_di_sekolah'),mata_pelajaran_paling_disukai:checked('mata_pelajaran_paling_disukai')[0]||'',lainnya_mata_pelajaran_disukai:'',mata_pelajaran_paling_tidak_disukai:checked('mata_pelajaran_paling_tidak_disukai')[0]||'',lainnya_mata_pelajaran_tidak_disukai:'',preferensi_proses_belajar:checked('preferensi_proses_belajar').join(', '),lainnya_preferensi_belajar:checked('preferensi_proses_belajar').includes('Lainnya')?val('lainnya_preferensi_belajar'):'',apa_yang_membuatmu_semangat_belajar:val('apa_yang_membuatmu_semangat_belajar')}}
-    function validate(){if(!val('nama_lengkap'))return {step:0,id:'nama_lengkap',message:'Yuk, pilih namamu dulu agar Bu Guru tahu siapa kamu 😊'};if(!val('nomor_hp_orang_tua_wali'))return {step:0,id:'nomor_hp_orang_tua_wali',message:'Tolong isi nomor HP orang tua atau wali, ya, supaya Bu Guru bisa menghubungi mereka 💛'};if(!val('waktu_belajar'))return {step:1,id:'waktu_belajar',message:'Yuk, tulis jam berapa biasanya kamu belajar di rumah, ya 😊'};return null}
-    function validationNotice(issue){setStep(issue.step);$('form-error').textContent=issue.message;$('form-error').hidden=false;$(issue.id).focus()}
+    const rules=[
+      {step:0,id:'nama_lengkap',ok:()=>!!val('nama_lengkap'),msg:'Eh, namamu belum dipilih nih. Pilih dulu ya di daftar 😊'},
+      {step:0,id:'hobi',ok:()=>!!val('hobi'),msg:'Hobimu apa nih? Tulis dulu ya 😊'},
+      {step:0,id:'cita_cita',ok:()=>!!val('cita_cita'),msg:'Cita-citamu mau jadi apa? Tulis dulu ya 🌟'},
+      {step:0,id:'akses-hp-options',sel:'[name=akses_hp]',ok:()=>checked('akses_hp').length>0,msg:'Kamu punya HP atau tidak? Pilih salah satu dulu ya 📱'},
+      {step:0,id:'nomor_hp_siswa',ok:()=>!!val('nomor_hp_siswa'),msg:'Nomor HP-mu belum diisi nih. Kalau tidak punya, tulis tanda minus (-) ya 😊'},
+      {step:0,id:'nomor_hp_orang_tua_wali',ok:()=>!!val('nomor_hp_orang_tua_wali'),msg:'Nomor HP orang tua atau wali belum diisi nih. Ini supaya Bu Guru bisa menghubungi mereka ya 💛'},
+      {step:1,id:'kegiatan_setelah_sekolah',ok:()=>!!val('kegiatan_setelah_sekolah'),msg:'Ceritakan dulu ya, biasanya kamu ngapain setelah pulang sekolah? 🏡'},
+      {step:1,id:'waktu_belajar',ok:()=>!!val('waktu_belajar'),msg:'Biasanya kamu belajar jam berapa? Tulis dulu ya 😊'},
+      {step:1,id:'teman_paling_dekat_di_kelas',ok:()=>!!val('teman_paling_dekat_di_kelas'),msg:'Siapa teman dekatmu di kelas? Tulis dulu ya 👫'},
+      {step:2,id:'keluarga-options',sel:'[name=tinggal_bersama_siapa]',ok:()=>checked('tinggal_bersama_siapa').length>0,msg:'Pilih dulu ya, di rumah kamu tinggal sama siapa aja 💛'},
+      {step:3,id:'kesukaan_di_sekolah',ok:()=>!!val('kesukaan_di_sekolah'),msg:'Ceritakan dulu ya, apa yang kamu senangi di sekolah 😊'},
+      {step:3,id:'ketidaksukaan_di_sekolah',ok:()=>!!val('ketidaksukaan_di_sekolah'),msg:'Apa yang kurang kamu suka di sekolah? Jujur aja nggak apa-apa kok 💬'},
+      {step:3,id:'suka-mapel-options',sel:'[name=mata_pelajaran_paling_disukai]',ok:()=>checked('mata_pelajaran_paling_disukai').length>0,msg:'Pilih dulu ya, pelajaran apa yang paling kamu suka 📚'},
+      {step:3,id:'tidak-suka-mapel-options',sel:'[name=mata_pelajaran_paling_tidak_disukai]',ok:()=>checked('mata_pelajaran_paling_tidak_disukai').length>0,msg:'Pilih dulu ya, pelajaran yang paling kurang kamu suka 📚'},
+      {step:3,id:'preferensi-options',sel:'[name=preferensi_proses_belajar]',ok:()=>checked('preferensi_proses_belajar').length>0,msg:'Pilih minimal satu cara belajar yang kamu suka ya ✨'},
+      {step:3,id:'lainnya_preferensi_belajar',ok:()=>!checked('preferensi_proses_belajar').includes('Lainnya')||!!val('lainnya_preferensi_belajar'),msg:'Kamu pilih "Lainnya", jadi tulis dulu ya ide belajarmu 💡'},
+      {step:3,id:'apa_yang_membuatmu_semangat_belajar',ok:()=>!!val('apa_yang_membuatmu_semangat_belajar'),msg:'Apa yang bikin kamu semangat belajar? Tulis dulu ya 💪'}
+    ];
+    function validate(onlyStep){for(const r of rules){if(onlyStep!==undefined&&r.step!==onlyStep)continue;if(!r.ok())return r}return null}
+    function validationNotice(issue){window.__tahanSuara=true;setStep(issue.step);window.__tahanSuara=false;sfx('error');$("form-error").textContent=issue.msg;$('form-error').hidden=false;const t=(issue.sel&&document.querySelector(issue.sel))||$(issue.id);if(t&&t.focus)t.focus();ucap(issue.msg)}
     function updateOthers(){$('preferensi-other-wrap').hidden=!checked('preferensi_proses_belajar').includes('Lainnya')}
     $('student-form').addEventListener('change',updateOthers);
     $('student-form').addEventListener('submit',e=>e.preventDefault());
-    $('start-button').onclick=()=>show('teacher');$('to-form').onclick=()=>setStep(0);
-    $('back-button').onclick=()=>step===0?show('teacher'):setStep(step-1);
-    $('next-button').onclick=()=>{{const issue=validate();if(issue&&issue.step<=step){validationNotice(issue);return}}if(step<3)setStep(step+1);else renderReview()};
-    function renderReview(){const data=record();$('review-list').replaceChildren();groups.forEach((group,i)=>{const box=document.createElement('section');box.className='review-group canva-card';const title=document.createElement('div');title.className='review-title';const h=document.createElement('h3');h.textContent=`Bagian ${'ABCD'[i]} • ${titles[i]}`;const edit=document.createElement('button');edit.type='button';edit.className='edit-button canva-button';edit.textContent='Perbaiki ✏️';edit.onclick=()=>setStep(i);title.append(h,edit);box.append(title);group.forEach(([label,key])=>{const row=document.createElement('div');row.className='review-row';const strong=document.createElement('strong');strong.textContent=label;const value=document.createElement('span');value.textContent=data[key]||'Belum diisi';row.append(strong,value);box.append(row)});$('review-list').append(box)});$('review-status').hidden=true;show('review')}
-    $('review-back').onclick=()=>setStep(3);
-    function status(text,kind){const el=$('review-status');el.textContent=text;el.className=`status ${kind}`;el.hidden=false;el.scrollIntoView({block:'nearest',behavior:'smooth'})}
-    $('check-button').onclick=()=>{const issue=validate();if(issue){validationNotice(issue);return}status('Jawabanmu sudah siap! Kamu masih bisa memperbaikinya, atau kirim perkenalanmu sekarang. ✨','ok')};
+    $('start-button').onclick=()=>{sfx('maju');show('teacher')};$('to-form').onclick=()=>{sfx('maju');setStep(0)};
+    $('back-button').onclick=()=>{sfx('mundur');step===0?show('teacher'):setStep(step-1)};
+    $('next-button').onclick=()=>{
+      if(sending||submitted)return;
+      if(step<3){const issue=validate(step);if(issue){validationNotice(issue);return}sfx('maju');setStep(step+1);return}
+      kirim();
+    };
+    function status(text,kind){const el=$('form-status');el.textContent=text;el.className=`status ${kind}`;el.hidden=false;el.scrollIntoView({block:'nearest',behavior:'smooth'})}
     const APPS_SCRIPT_URL="https://script.google.com/a/macros/guru.sd.belajar.id/s/AKfycby-xjwTZfncHrC2RQXnFIHEHJENo72ot-cz3pTG32-skn3r3bXJSKvhM2ar0CfPFzhP/exec";
     let pendingId=null;
-    $('submit-button').onclick=async()=>{
+    async function kirim(){
       if(sending||submitted)return;
       const issue=validate();if(issue){validationNotice(issue);return}
       if(!APPS_SCRIPT_URL||APPS_SCRIPT_URL.includes('PASTE_URL')){status('Halaman ini belum disambungkan ke Google Sheet. Minta bantuan Bu Guru, ya.','fail');return}
-      sending=true;$('submit-button').disabled=true;$('submit-button').textContent='Sedang menyimpan...';
-      status('Sebentar, jawabanmu sedang dikirim ke Bu Guru...','ok');
+      sfx('kirim');sending=true;$('next-button').disabled=true;$('back-button').disabled=true;$('next-button').textContent='Sedang menyimpan...';
+      $('form-error').hidden=true;status('Sebentar, jawabanmu sedang dikirim ke Bu Guru...','ok');
       try{
         const rec=record();
         // ID yang sama dipakai saat mengulang kirim, supaya tidak tersimpan dua kali
         if(!pendingId)pendingId=rec.id_pengiriman;rec.id_pengiriman=pendingId;
         const res=await fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'submitBerkenalan',record:rec})});
         const data=await res.json();
-        if(data&&data.status==='success'){submitted=true;show('success');celebrate()}
-        else{status((data&&data.message)?('Maaf, '+data.message):'Maaf, jawabanmu belum berhasil dikirim. Coba lagi, ya.','fail')}
+        if(data&&data.status==='success'){submitted=true;show('success');celebrate();sfx('sukses')}
+        else{const t=(data&&data.message)?('Maaf, '+data.message):'Maaf, jawabanmu belum berhasil dikirim. Coba lagi, ya.';status(t,'fail');ucap(t)}
       }catch(e){
-        status('Maaf, koneksi sedang bermasalah. Jawabanmu masih aman di halaman ini, periksa internetmu lalu tekan kirim lagi, ya.','fail');
+        const t='Maaf, koneksi sedang bermasalah. Jawabanmu masih aman di halaman ini, periksa internetmu lalu tekan kirim lagi, ya.';status(t,'fail');ucap(t);
       }finally{
-        sending=false;
-        if(!submitted){$('submit-button').disabled=false;$('submit-button').textContent='KIRIM PERKENALANKU 🚀'}
+        sending=false;$('back-button').disabled=false;
+        if(!submitted){$('next-button').disabled=false;$('next-button').textContent='KIRIM PERKENALANKU 🚀'}
       }
+    }
+    // Tanda wajib (*) pada semua pertanyaan + tombol bacakan pertanyaan
+    document.querySelectorAll('.field').forEach(f=>{
+      const head=f.querySelector(':scope>label, :scope>fieldset>legend');
+      if(!head)return;
+      if(!head.querySelector('[aria-label="wajib diisi"]')&&!head.querySelector('.req-star')){const st=document.createElement('span');st.className='req-star';st.textContent='*';st.setAttribute('aria-label','wajib diisi');head.append(st)}
+      const b=document.createElement('button');b.type='button';b.className='speak-q';b.textContent='🔊';b.title='Bacakan pertanyaan';b.setAttribute('aria-label','Bacakan pertanyaan ini');
+      b.onclick=()=>{ttsPaksa(true);audMulai();const c=f.querySelector('[name]');const k=c&&c.name;ucap((k&&ucapanTanya[k])||head.textContent.replace(/^\s*\d+\.\s*/,'').replace(/\*/g,'').trim())};
+      f.append(b);
+    });
+
+    // =====================================================================
+    // SUARA PANDUAN (text-to-speech bawaan perangkat) + MUSIK & EFEK (disintesis, tanpa file)
+    // =====================================================================
+    const tts={ok:'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,on:true,voice:null,daftar:[]};
+    function skorSuara(v){
+      const n=(v.name||'').toLowerCase();
+      if(!(/^id([-_]|$)/i.test(v.lang||'')||n.indexOf('indonesia')!==-1))return -1;
+      let sk=100;
+      if(/gadis|damayanti|rinjani|siti|ayu|google|female|wanita|perempuan/.test(n))sk+=30;
+      if(/online|natural/.test(n))sk+=10;
+      if(/andika|ardi|\bmale\b|pria|laki|rizki/.test(n))sk-=40;
+      return sk;
+    }
+    function pilihSuara(){
+      if(!tts.ok)return;
+      const vs=speechSynthesis.getVoices()||[];
+      tts.daftar=vs.map(v=>({v,s:skorSuara(v)})).filter(x=>x.s>=0).sort((a,b)=>b.s-a.s).map(x=>x.v);
+      tts.voice=tts.daftar[0]||null;
+    }
+    if(!tts.ok){const lw=$('listen-welcome');if(lw)lw.hidden=true}
+    if(tts.ok){pilihSuara();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',pilihSuara);else speechSynthesis.onvoiceschanged=pilihSuara}
+    function bersihUcap(t){return String(t||'').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').replace(/\s+/g,' ').trim()}
+    tts.token=0;
+    function ucap(teks){
+      const t=bersihUcap(teks);if(!t)return;
+      if(!tts.ok||!tts.on)return;
+      // Dipecah per kalimat bertitik; setiap titik diberi jeda singkat sebelum kalimat berikutnya
+      const kalimat=(t.match(/[^.]+(?:\.+|$)/g)||[t]).map(x=>x.trim()).filter(Boolean);
+      const tok=++tts.token;
+      try{speechSynthesis.cancel()}catch(e){}
+      const baca=i=>{
+        if(tok!==tts.token)return;
+        if(i>=kalimat.length){duck(false);return}
+        const u=new SpeechSynthesisUtterance(kalimat[i]);u.lang='id-ID';if(tts.voice)u.voice=tts.voice;
+        u.rate=1.02;u.pitch=1.12;u.volume=1;
+        u.onstart=()=>{if(tok===tts.token)duck(true)};
+        u.onend=()=>{if(tok!==tts.token)return;if(i+1>=kalimat.length)duck(false);else setTimeout(()=>baca(i+1),380)};
+        u.onerror=()=>{if(tok===tts.token)duck(false)};
+        try{speechSynthesis.speak(u)}catch(e){}
+      };
+      setTimeout(()=>baca(0),80);
+    }
+    function ttsPaksa(on){tts.on=true}
+    // Narasi dibuat seperti guru yang sedang mengobrol
+    const sapaan={
+      welcome:'Halo, teman-teman! Selamat datang di kelas lima. Aku Bu Guru Titik. Hari ini kita kenalan dulu yuk, biar Ibu bisa lebih kenal sama kamu. Gampang kok. Tinggal ketuk tombol Mulai Perkenalan. Ayo!',
+      teacher:'Hai! Ibu senang banget bisa ketemu kamu. Nanti kamu cerita-cerita sedikit tentang dirimu ya. Tenang aja, nggak ada jawaban yang salah kok. Kalau sudah siap, ketuk tombol Sekarang Giliranmu.',
+      success:'Yeay, hebat! Perkenalanmu sudah terkirim. Makasih ya, sudah mau cerita. Ibu jadi makin kenal sama kamu. Sampai ketemu di kelas, ya!'
     };
+    const panduanStep=[
+      'Pertama, kita kenalan dulu ya. Siapa sih namamu? Pilih namamu di daftar. Terus ceritakan hobimu apa, dan cita-citamu mau jadi apa. Semuanya diisi ya, jangan ada yang terlewat. Kalau kamu nggak punya HP, tulis aja tanda minus.',
+      'Sekarang, kamu cerita ya, biasanya apa sih kegiatanmu sehari-hari? Apa yang kamu lakukan setelah pulang sekolah, jam berapa kamu belajar di rumah, dan siapa teman yang paling dekat sama kamu di kelas?',
+      'Nah, sekarang Ibu mau tahu, di rumah kamu tinggal sama siapa aja? Boleh pilih lebih dari satu kok.',
+      'Tinggal sedikit lagi nih, semangat! Ceritakan ya, apa yang kamu suka dan kurang kamu suka di sekolah, pelajaran apa yang paling kamu suka, dan apa yang bikin kamu semangat belajar. Kalau sudah selesai semua, ketuk tombol Kirim Perkenalanku.'
+    ];
+    const ucapanTanya={
+      nama_lengkap:'Siapa namamu? Pilih namamu di daftar ya.',
+      hobi:'Hobimu apa sih? Misalnya main bola, menggambar, atau bernyanyi.',
+      cita_cita:'Kalau sudah besar nanti, kamu mau jadi apa?',
+      akses_hp:'Di rumah, kamu punya HP sendiri, atau pakai HP orang tua? Pilih salah satu ya.',
+      nomor_hp_siswa:'Kalau kamu punya nomor HP, tulis di sini ya. Kalau nggak punya, cukup tulis tanda minus.',
+      nomor_hp_orang_tua_wali:'Terus, nomor HP orang tua atau walimu berapa? Ini supaya Ibu bisa menghubungi mereka kalau perlu.',
+      kegiatan_setelah_sekolah:'Setelah pulang sekolah, biasanya kamu ngapain aja?',
+      waktu_belajar:'Biasanya kamu belajar di rumah jam berapa?',
+      teman_paling_dekat_di_kelas:'Siapa teman yang paling dekat sama kamu di kelas?',
+      tinggal_bersama_siapa:'Di rumah, kamu tinggal sama siapa aja? Boleh pilih lebih dari satu.',
+      kesukaan_di_sekolah:'Apa sih yang paling kamu senangi di sekolah?',
+      ketidaksukaan_di_sekolah:'Kalau yang kurang kamu suka di sekolah, apa? Jujur aja nggak apa-apa kok.',
+      mata_pelajaran_paling_disukai:'Pelajaran apa yang paling kamu suka?',
+      mata_pelajaran_paling_tidak_disukai:'Kalau pelajaran yang paling kurang kamu suka, apa?',
+      preferensi_proses_belajar:'Kamu paling senang belajar di kelas dengan cara yang seperti apa? Boleh pilih lebih dari satu.',
+      apa_yang_membuatmu_semangat_belajar:'Terakhir nih, apa sih yang bikin kamu semangat belajar?'
+    };
+    function layarAktif(){const a=document.querySelector('.screen.active');return a?a.id:'welcome'}
+    function panduan(){const id=layarAktif();ucap(id==='question-screen'?panduanStep[step]:(sapaan[id]||''))}
+    $('listen-welcome').onclick=()=>{ttsPaksa(true);audMulai();ucap(sapaan.welcome)};
+    // Sapaan awal: sebagian browser baru mengizinkan suara setelah layar disentuh, jadi dicoba dulu dan tersedia tombol "Dengarkan sapaan"
+    setTimeout(()=>{if(layarAktif()==='welcome')ucap(sapaan.welcome)},700);
+    document.addEventListener('pointerdown',function once(){document.removeEventListener('pointerdown',once);if(layarAktif()==='welcome'&&tts.on&&tts.ok&&!(speechSynthesis.speaking))ucap(sapaan.welcome)},{once:true});
+
+    // ---- Musik latar ceria & efek suara (WebAudio, dibuat langsung oleh perangkat) ----
+    const aud={ctx:null,master:null,musik:null,sfx:null,on:true,timer:null,step:0,next:0,noise:null};
+    const BPM=112,LANGKAH=60/BPM/2;
+    const AKOR=[[48,[60,64,67]],[43,[55,59,62]],[45,[57,60,64]],[41,[57,60,65]]];
+    const MELODI=[[76,79,76,72,74,76,79,null],[74,79,74,71,72,74,79,null],[72,76,72,69,71,72,76,null],[69,72,76,72,74,72,null,null]];
+    function hz(m){return 440*Math.pow(2,(m-69)/12)}
+    function audInit(){
+      if(aud.ctx)return aud.ctx;
+      const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+      try{
+        aud.ctx=new AC();
+        aud.master=aud.ctx.createGain();aud.master.gain.value=0.9;aud.master.connect(aud.ctx.destination);
+        aud.musik=aud.ctx.createGain();aud.musik.gain.value=0.16;aud.musik.connect(aud.master);
+        aud.sfx=aud.ctx.createGain();aud.sfx.gain.value=0.35;aud.sfx.connect(aud.master);
+        const n=aud.ctx.sampleRate*0.5,buf=aud.ctx.createBuffer(1,n,aud.ctx.sampleRate),d=buf.getChannelData(0);
+        for(let i=0;i<n;i++)d[i]=Math.random()*2-1;aud.noise=buf;
+      }catch(e){aud.ctx=null}
+      return aud.ctx;
+    }
+    function nada(dest,t,midi,dur,type,vol){
+      const c=aud.ctx,o=c.createOscillator(),g=c.createGain();
+      o.type=type;o.frequency.value=hz(midi);
+      g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+0.05);
+    }
+    function desis(dest,t,dur,vol,freq){
+      const c=aud.ctx,src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+      src.buffer=aud.noise;f.type='highpass';f.frequency.value=freq;
+      g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      src.connect(f);f.connect(g);g.connect(dest);src.start(t);src.stop(t+dur+0.02);
+    }
+    function jadwalMusik(){
+      const c=aud.ctx;if(!c)return;
+      while(aud.next<c.currentTime+0.15){
+        const s=aud.step%32,bar=(s>>3)&3,k=s&7,t=aud.next,pass=Math.floor(aud.step/32)%2;
+        const [bass,ch]=AKOR[bar];
+        if(k%4===0)nada(aud.musik,t,bass,LANGKAH*3.6,'sine',0.9);
+        if(k%2===1)ch.forEach(n=>nada(aud.musik,t,n,LANGKAH*0.9,'triangle',0.16));
+        const m=MELODI[bar][k];
+        if(m){if(pass===0)nada(aud.musik,t,m,LANGKAH*1.5,'triangle',0.5);else nada(aud.musik,t,m+12,LANGKAH*1.2,'sine',0.3)}
+        desis(aud.musik,t,0.04,k%2?0.05:0.1,7000);
+        aud.next+=LANGKAH;aud.step++;
+      }
+    }
+    function audMulai(){
+      if(!aud.on)return;
+      const c=audInit();if(!c)return;
+      try{c.resume()}catch(e){}
+      if(aud.timer)return;
+      aud.next=c.currentTime+0.1;aud.timer=setInterval(jadwalMusik,30);
+    }
+    function audBerhenti(){if(aud.timer){clearInterval(aud.timer);aud.timer=null}}
+    function duck(on){
+      if(!aud.ctx||!aud.musik)return;
+      const t=aud.ctx.currentTime;aud.musik.gain.cancelScheduledValues(t);aud.musik.gain.setTargetAtTime(on?0.05:0.16,t,0.15);
+    }
+    function sfx(jenis){
+      if(!aud.on)return;
+      const c=audInit();if(!c)return;
+      try{if(c.state==='suspended')c.resume()}catch(e){}
+      const t=c.currentTime+0.01,d=aud.sfx;
+      if(jenis==='klik')nada(d,t,84,0.09,'sine',0.6);
+      else if(jenis==='pilih')nada(d,t,88,0.07,'triangle',0.5);
+      else if(jenis==='maju'){nada(d,t,79,0.12,'triangle',0.6);nada(d,t+0.09,84,0.2,'triangle',0.6)}
+      else if(jenis==='mundur'){nada(d,t,84,0.12,'triangle',0.5);nada(d,t+0.09,79,0.2,'triangle',0.5)}
+      else if(jenis==='error'){nada(d,t,57,0.18,'square',0.22);nada(d,t+0.16,53,0.3,'square',0.22)}
+      else if(jenis==='kirim'){desis(d,t,0.45,0.35,1200);nada(d,t,67,0.3,'sine',0.25);nada(d,t+0.15,79,0.3,'sine',0.25)}
+      else if(jenis==='sukses'){[72,76,79,84].forEach((n,i)=>nada(d,t+i*0.11,n,0.45,'triangle',0.55));[96,100,103,108].forEach((n,i)=>nada(d,t+0.5+i*0.07,n,0.25,'sine',0.25));nada(d,t+0.5,88,0.8,'triangle',0.4)}
+    }
+    // Musik dimulai setelah layar pertama kali disentuh (aturan browser)
+    ['pointerdown','keydown','click'].forEach(ev=>document.addEventListener(ev,function mulai(){document.removeEventListener(ev,mulai);audMulai()},{once:true}));
+    document.addEventListener('visibilitychange',()=>{if(!aud.ctx)return;try{document.hidden?aud.ctx.suspend():(aud.on&&aud.ctx.resume())}catch(e){}});
+    ['start-button','to-form','next-button','back-button','listen-welcome'].forEach(id=>{const b=$(id);if(b)b.dataset.sfx='own'});
+    document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||b.dataset.sfx||b.classList.contains('speak-q'))return;sfx('klik')});
+    document.addEventListener('change',e=>{if(e.target&&e.target.matches&&e.target.matches('input[type=radio],input[type=checkbox],select'))sfx('pilih')});
     function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const colors=['#ffcf65','#ed89b7','#7edbc4','#9a7aeb','#8dcdf4'];for(let i=0;i<65;i++){const piece=document.createElement('span');piece.className='confetti';piece.style.left=Math.random()*100+'vw';piece.style.background=colors[i%colors.length];piece.style.animationDelay=Math.random()*1.4+'s';piece.style.borderRadius=i%3?'3px':'50%';document.body.append(piece);setTimeout(()=>piece.remove(),5500)}}
   </script>
  </body>

@@ -474,49 +474,58 @@
   <main id="view-guru" class="hidden flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-5">
 
     <!-- PEMILIH MODUL UTAMA GURU -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 no-print">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 no-print">
       <button onclick="switchGuruMainModule('absensi')" id="main-mod-btn-absensi"
-        class="p-4 rounded-2xl bg-blue-900 text-white shadow-md border-2 border-blue-900 flex items-center gap-3 text-left transition">
+        class="p-4 rounded-2xl bg-blue-900 text-white shadow-md border-2 border-blue-900 flex items-center gap-2 text-left transition">
         <span class="text-2xl bg-white/15 p-2.5 rounded-xl shrink-0">📋</span>
         <div>
-          <p class="font-kids text-sm sm:text-base font-bold leading-tight">Presensi Siswa</p>
+          <p class="font-kids text-xs sm:text-sm font-bold leading-tight">Presensi Siswa</p>
           <p class="text-[11px] text-blue-200 mt-0.5">Input harian, cetak bulanan, rentang tanggal & libur</p>
         </div>
       </button>
 
       <button onclick="switchGuruMainModule('infokelas')" id="main-mod-btn-infokelas"
-        class="p-4 rounded-2xl bg-white text-slate-800 shadow-xs border-2 border-slate-200 hover:border-amber-500 flex items-center gap-3 text-left transition">
-        <span class="text-2xl bg-amber-50 p-2.5 rounded-xl shrink-0">🖼️</span>
+        class="p-2.5 rounded-xl bg-white text-slate-800 shadow-xs border-2 border-slate-200 hover:border-amber-500 flex items-center gap-2 text-left transition">
+        <span class="text-lg bg-amber-50 p-1.5 rounded-lg shrink-0">🖼️</span>
         <div>
-          <p class="font-kids text-sm sm:text-base font-bold leading-tight">Info & Jadwal Kelas</p>
-          <p class="text-[11px] text-slate-500 mt-0.5">Input, edit & hapus pengumuman / jadwal siswa</p>
+          <p class="font-kids text-xs sm:text-sm font-bold leading-tight">Info & Jadwal Kelas</p>
+          <p class="text-[11px] text-slate-500 mt-0.5 leading-tight hidden sm:block">Input, edit & hapus pengumuman / jadwal siswa</p>
         </div>
       </button>
 
       <button onclick="switchGuruMainModule('berkenalan')" id="main-mod-btn-berkenalan"
-        class="p-4 rounded-2xl bg-white text-slate-800 shadow-xs border-2 border-slate-200 hover:border-rose-500 flex items-center gap-3 text-left transition">
-        <span class="text-2xl bg-rose-50 p-2.5 rounded-xl shrink-0">👋</span>
+        class="p-2.5 rounded-xl bg-white text-slate-800 shadow-xs border-2 border-slate-200 hover:border-rose-500 flex items-center gap-2 text-left transition">
+        <span class="text-lg bg-rose-50 p-1.5 rounded-lg shrink-0">👋</span>
         <div>
-          <p class="font-kids text-sm sm:text-base font-bold leading-tight">Perkenalan Siswa</p>
-          <p class="text-[11px] text-slate-500 mt-0.5">Lihat isian halaman berkenalan & bagikan tautannya</p>
+          <p class="font-kids text-xs sm:text-sm font-bold leading-tight">Perkenalan Siswa</p>
+          <p class="text-[11px] text-slate-500 mt-0.5 leading-tight hidden sm:block">Lihat isian halaman berkenalan & bagikan tautannya</p>
         </div>
       </button>
 
       <button onclick="switchGuruMainModule('erapor')" id="main-mod-btn-erapor"
-        class="p-4 rounded-2xl bg-white text-slate-800 shadow-xs border-2 border-slate-200 hover:border-teal-500 flex items-center gap-3 text-left transition">
-        <span class="text-2xl bg-teal-50 p-2.5 rounded-xl shrink-0">🎓</span>
+        class="p-2.5 rounded-xl bg-white text-slate-800 shadow-xs border-2 border-slate-200 hover:border-teal-500 flex items-center gap-2 text-left transition">
+        <span class="text-lg bg-teal-50 p-1.5 rounded-lg shrink-0">🎓</span>
         <div>
-          <p class="font-kids text-sm sm:text-base font-bold leading-tight">e-Rapor Merdeka</p>
-          <p class="text-[11px] text-slate-500 mt-0.5">Upload Excel, pengaturan, leger & cetak PDF rapor</p>
+          <p class="font-kids text-xs sm:text-sm font-bold leading-tight">e-Rapor Merdeka</p>
+          <p class="text-[11px] text-slate-500 mt-0.5 leading-tight hidden sm:block">Upload Excel, pengaturan, leger & cetak PDF rapor</p>
+        </div>
+      </button>
+
+      <button onclick="switchGuruMainModule('login')" id="main-mod-btn-login"
+        class="p-2.5 rounded-xl bg-white text-slate-800 shadow-xs border-2 border-slate-200 hover:border-cyan-600 flex items-center gap-2 text-left transition">
+        <span class="text-lg bg-cyan-50 p-1.5 rounded-lg shrink-0">🔑</span>
+        <div>
+          <p class="font-kids text-xs sm:text-sm font-bold leading-tight">Login Siswa</p>
+          <p class="text-[11px] text-slate-500 mt-0.5 leading-tight hidden sm:block">Akun, password & histori login</p>
         </div>
       </button>
 
       <button onclick="switchGuruMainModule('backup')" id="main-mod-btn-backup"
-        class="p-4 rounded-2xl bg-white text-slate-800 shadow-xs border-2 border-slate-200 hover:border-indigo-500 flex items-center gap-3 text-left transition">
-        <span class="text-2xl bg-indigo-50 p-2.5 rounded-xl shrink-0">💾</span>
+        class="p-2.5 rounded-xl bg-white text-slate-800 shadow-xs border-2 border-slate-200 hover:border-indigo-500 flex items-center gap-2 text-left transition">
+        <span class="text-lg bg-indigo-50 p-1.5 rounded-lg shrink-0">💾</span>
         <div>
-          <p class="font-kids text-sm sm:text-base font-bold leading-tight">Backup Data & Script</p>
-          <p class="text-[11px] text-slate-500 mt-0.5">Unduh cadangan Google Sheet & Apps Script</p>
+          <p class="font-kids text-xs sm:text-sm font-bold leading-tight">Backup Data & Script</p>
+          <p class="text-[11px] text-slate-500 mt-0.5 leading-tight hidden sm:block">Unduh cadangan Google Sheet & Apps Script</p>
         </div>
       </button>
     </div>
@@ -862,20 +871,120 @@
       <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-xs border border-slate-200 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <input id="bkn-cari" oninput="renderTabelBerkenalan()" type="text" placeholder="🔍 Cari nama, hobi, cita-cita..." class="px-3 py-2 rounded-xl border border-slate-300 text-sm w-full sm:w-72" />
-          <button onclick="unduhCsvBerkenalan()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition">⬇️ Unduh CSV</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="text-[11px] font-bold text-slate-600">Kertas:</label>
+            <select id="bkn-kertas" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+              <option value="a4">A4 (210 x 297 mm)</option>
+              <option value="f4">F4 / Folio (215 x 330 mm)</option>
+              <option value="legal">Legal 14 inci (216 x 356 mm)</option>
+            </select>
+            <button onclick="unduhPdfBerkenalanSemua()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 transition">📄 PDF Semua (1 siswa = 1 lembar)</button>
+            <button onclick="unduhCsvBerkenalan()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition">⬇️ CSV</button>
+          </div>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs sm:text-sm">
             <thead>
               <tr class="bg-slate-100 text-slate-700 text-left">
                 <th class="p-2.5 rounded-l-xl">No</th><th class="p-2.5">Nama</th><th class="p-2.5">Hobi</th><th class="p-2.5">Cita-cita</th>
-                <th class="p-2.5">HP Ortu/Wali</th><th class="p-2.5">Mapel Favorit</th><th class="p-2.5">Dikirim</th><th class="p-2.5 rounded-r-xl"></th>
+                <th class="p-2.5">HP Ortu/Wali</th><th class="p-2.5">Mapel Favorit</th><th class="p-2.5">Dikirim</th><th class="p-2.5 rounded-r-xl">Aksi</th>
               </tr>
             </thead>
             <tbody id="bkn-tbody"></tbody>
           </table>
         </div>
       </div>
+    </div>
+
+    <div id="guru-module-login" class="hidden space-y-4 no-print">
+      <div class="bg-white p-5 rounded-2xl shadow-xs border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">🔑 Login Siswa</h2>
+            <p class="text-xs text-slate-500 mt-1">Buat akun login siswa, lihat username & password, dan pantau histori login.</p>
+          </div>
+          <div class="flex gap-2">
+            <div class="px-3 py-1.5 rounded-xl bg-cyan-50 border border-cyan-200 text-center"><p class="text-[10px] font-bold text-cyan-700 uppercase">Siswa</p><p class="font-kids text-lg font-bold text-cyan-900" id="lgn-stat-siswa">-</p></div>
+            <div class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-center"><p class="text-[10px] font-bold text-emerald-700 uppercase">Akun</p><p class="font-kids text-lg font-bold text-emerald-900" id="lgn-stat-akun">-</p></div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 space-y-2">
+            <p class="text-xs font-extrabold text-slate-800">Langkah 1. Daftar siswa</p>
+            <p class="text-[11px] text-slate-500 leading-snug">Akun dibuat dari daftar siswa kelas ini. Kalau daftarnya belum sesuai, ganti dulu.</p>
+            <button onclick="toggleRosterLogin()" class="px-3 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">👥 Ganti Daftar Siswa</button>
+          </div>
+          <div class="p-3.5 rounded-2xl border border-cyan-200 bg-cyan-50/60 space-y-2">
+            <p class="text-xs font-extrabold text-cyan-900">Langkah 2. Buat akun login</p>
+            <p class="text-[11px] text-slate-500 leading-snug">Akun yang sudah ada tidak diubah. Username memakai NIS (atau siswa01, siswa02, ... bila NIS kosong).</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="generateAkunSiswaGuru(false)" class="px-3 py-2 rounded-xl text-xs font-bold bg-cyan-700 text-white hover:bg-cyan-800 transition">✨ Generate Akun Siswa</button>
+              <button onclick="generateAkunSiswaGuru(true)" class="px-3 py-2 rounded-xl text-xs font-bold bg-white border border-red-300 text-red-600 hover:bg-red-50 transition">🔄 Reset Semua Password</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="lgn-roster-panel" class="hidden p-3.5 rounded-2xl border-2 border-amber-300 bg-amber-50 space-y-2">
+          <p class="text-xs font-extrabold text-amber-900">Ganti daftar siswa kelas</p>
+          <p class="text-[11px] text-amber-800 leading-snug">Tulis satu nama per baris. Daftar siswa lama diganti dan <b>semua akun login siswa lama dihapus</b> (akun guru aman). Setelah itu klik "Generate Akun Siswa".</p>
+          <textarea id="lgn-roster-text" rows="7" class="w-full px-3 py-2 rounded-xl border border-amber-300 text-xs bg-white" placeholder="Adefa Nafika Putri&#10;Adila Nisa Ardani&#10;..."></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="isiRosterDariForm()" class="px-3 py-2 rounded-xl text-xs font-bold bg-white border border-amber-300 text-amber-800 hover:bg-amber-100 transition">📋 Isi dari daftar form perkenalan</button>
+            <button onclick="simpanDaftarSiswaGuru()" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white hover:bg-amber-700 transition">💾 Simpan Daftar Siswa</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl shadow-xs border border-slate-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-slate-900 text-base">📒 Akun Login Siswa</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="flex items-center gap-1.5 text-xs font-bold text-slate-600 cursor-pointer"><input type="checkbox" id="lgn-show-pass" onchange="renderAkunSiswa()" class="rounded"> Tampilkan password</label>
+            <button onclick="unduhPdfAkunSiswa()" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 transition">📄 PDF</button>
+            <button onclick="unduhCsvAkunSiswa()" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition">⬇️ CSV</button>
+            <button onclick="loadAkunSiswa()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">↻ Muat Ulang</button>
+          </div>
+        </div>
+        <input id="lgn-cari" oninput="renderAkunSiswa()" type="text" placeholder="🔍 Cari nama atau username..." class="px-3 py-2 rounded-xl border border-slate-300 text-sm w-full sm:w-72" />
+        <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-96">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead><tr class="bg-slate-100 text-slate-700 uppercase border-b border-slate-200 text-xs">
+              <th class="py-2 px-3">No</th><th class="py-2 px-3">Nama</th><th class="py-2 px-3">Username</th><th class="py-2 px-3">Password</th><th class="py-2 px-3"></th>
+            </tr></thead>
+            <tbody id="lgn-tbody" class="divide-y divide-slate-100"><tr><td colspan="5" class="py-4 text-center text-slate-400">Memuat akun siswa...</td></tr></tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-slate-400">Bagikan username & password ke siswa secara pribadi. Jangan menayangkan layar ini di depan kelas.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">🕒 Histori Login Pengguna</h3>
+              <p class="text-xs text-slate-500">Catatan waktu dan akun (Guru / Siswa) yang login ke portal. Menampilkan 300 catatan terbaru.</p>
+            </div>
+            <button onclick="muatHistoriLogin()" class="bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+              ↻ Muat Histori Login
+            </button>
+          </div>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-64">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 uppercase border-b border-slate-200">
+                  <th class="py-2 px-3">Waktu</th>
+                  <th class="py-2 px-3">Role</th>
+                  <th class="py-2 px-3">Username / NIS</th>
+                  <th class="py-2 px-3">Nama</th>
+                  <th class="py-2 px-3">Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-histori-login" class="divide-y divide-slate-100">
+                <tr><td colspan="5" class="py-4 text-center text-slate-400">Memuat histori login...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
     </div>
 
     <div id="guru-module-backup" class="hidden space-y-6 no-print">
@@ -921,34 +1030,6 @@
                 ⬇ PdfGenerator.gs
               </button>
             </div>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <div>
-              <h3 class="font-bold text-slate-900 text-base">🕒 Histori Login Pengguna</h3>
-              <p class="text-xs text-slate-500">Catatan waktu dan akun (Guru / Siswa) yang melakukan login ke portal.</p>
-            </div>
-            <button onclick="muatHistoriLogin()" class="bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
-              ↻ Muat Histori Login
-            </button>
-          </div>
-          <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-64">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="bg-slate-100 text-slate-700 uppercase border-b border-slate-200">
-                  <th class="py-2 px-3">Waktu</th>
-                  <th class="py-2 px-3">Role</th>
-                  <th class="py-2 px-3">Username / NIS</th>
-                  <th class="py-2 px-3">Nama</th>
-                  <th class="py-2 px-3">Status</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-histori-login" class="divide-y divide-slate-100">
-                <tr><td colspan="5" class="py-4 text-center text-slate-400">Klik "Muat Histori Login" untuk melihat riwayat login.</td></tr>
-              </tbody>
-            </table>
           </div>
         </div>
 
@@ -1766,6 +1847,7 @@
         { key: "absensi", elId: "guru-module-absensi", btnId: "main-mod-btn-absensi", activeBg: "bg-blue-900", activeBorder: "border-blue-900", subActive: "text-blue-200", subInactive: "text-slate-500" },
         { key: "infokelas", elId: "guru-module-infokelas", btnId: "main-mod-btn-infokelas", activeBg: "bg-amber-600", activeBorder: "border-amber-600", subActive: "text-amber-100", subInactive: "text-slate-500" },
         { key: "berkenalan", elId: "guru-module-berkenalan", btnId: "main-mod-btn-berkenalan", activeBg: "bg-rose-600", activeBorder: "border-rose-600", subActive: "text-rose-100", subInactive: "text-slate-500" },
+        { key: "login", elId: "guru-module-login", btnId: "main-mod-btn-login", activeBg: "bg-cyan-700", activeBorder: "border-cyan-700", subActive: "text-cyan-100", subInactive: "text-slate-500" },
         { key: "erapor", elId: "guru-module-erapor", btnId: "main-mod-btn-erapor", activeBg: "bg-teal-800", activeBorder: "border-teal-800", subActive: "text-teal-100", subInactive: "text-slate-500" },
         { key: "backup", elId: "guru-module-backup", btnId: "main-mod-btn-backup", activeBg: "bg-indigo-800", activeBorder: "border-indigo-800", subActive: "text-indigo-200", subInactive: "text-slate-500" }
       ];
@@ -1782,9 +1864,9 @@
           if (subP) { subP.classList.remove(m.subInactive); subP.classList.add(m.subActive); }
         } else {
           sec.classList.add("hidden");
-          btn.classList.remove("bg-blue-900", "bg-amber-600", "bg-teal-800", "bg-indigo-800", "bg-rose-600", "text-white", "border-blue-900", "border-amber-600", "border-teal-800", "border-indigo-800", "border-rose-600", "shadow-md");
+          btn.classList.remove("bg-blue-900", "bg-amber-600", "bg-teal-800", "bg-indigo-800", "bg-rose-600", "bg-cyan-700", "text-white", "border-blue-900", "border-amber-600", "border-teal-800", "border-indigo-800", "border-rose-600", "border-cyan-700", "shadow-md");
           btn.classList.add("bg-white", "text-slate-800", "border-slate-200");
-          if (subP) { subP.classList.remove("text-blue-200", "text-amber-100", "text-teal-100", "text-indigo-200", "text-rose-100"); subP.classList.add(m.subInactive); }
+          if (subP) { subP.classList.remove("text-blue-200", "text-amber-100", "text-teal-100", "text-indigo-200", "text-rose-100", "text-cyan-100"); subP.classList.add(m.subInactive); }
         }
       });
 
@@ -1797,6 +1879,10 @@
       }
       if (modName === "berkenalan") {
         loadBerkenalanGuru();
+      }
+      if (modName === "login") {
+        loadAkunSiswa();
+        muatHistoriLogin();
       }
     }
 
@@ -1900,7 +1986,11 @@
           '<td class="p-2.5">' + bknEsc(i.nomor_hp_orang_tua_wali || "-") + '</td>' +
           '<td class="p-2.5">' + bknEsc(i.mata_pelajaran_paling_disukai || "-") + '</td>' +
           '<td class="p-2.5 text-slate-500 whitespace-nowrap">' + bknEsc(i.timestamp || "") + '</td>' +
-          '<td class="p-2.5"><button onclick="bukaDetailBerkenalan(' + realIdx + ')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 font-bold text-xs hover:bg-rose-200">Detail</button></td>' +
+          '<td class="p-2.5 whitespace-nowrap space-x-1">' +
+            '<button onclick="bukaDetailBerkenalan(' + realIdx + ')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 font-bold text-xs hover:bg-rose-200">Detail</button>' +
+            '<button onclick="unduhPdfBerkenalan(' + realIdx + ')" class="px-2.5 py-1.5 rounded-lg bg-indigo-100 text-indigo-700 font-bold text-xs hover:bg-indigo-200">PDF</button>' +
+            '<button onclick="hapusBerkenalan(' + realIdx + ')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs hover:bg-red-100 hover:text-red-700">Hapus</button>' +
+          '</td>' +
           '</tr>';
       }).join("");
     }
@@ -1921,7 +2011,11 @@
       }).join("");
       ov.innerHTML = '<div class="bg-white rounded-3xl shadow-xl w-full max-w-lg max-h-[85vh] overflow-y-auto p-5 sm:p-6">' +
         '<div class="flex items-start justify-between gap-3 mb-2"><h3 class="font-kids text-lg font-bold text-slate-900">👋 ' + bknEsc(d.nama_lengkap) + '</h3>' +
-        '<button onclick="document.getElementById(\'bkn-modal\').remove()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">✕</button></div>' + rows + '</div>';
+        '<button onclick="document.getElementById(\'bkn-modal\').remove()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">✕</button></div>' + rows +
+        '<div class="flex flex-wrap gap-2 mt-4">' +
+        '<button onclick="unduhPdfBerkenalan(' + idx + ')" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700">📄 Unduh PDF</button>' +
+        '<button onclick="hapusBerkenalan(' + idx + ')" class="px-4 py-2 rounded-xl text-xs font-bold bg-white border border-red-300 text-red-600 hover:bg-red-50">🗑️ Hapus</button>' +
+        '</div></div>';
       document.body.appendChild(ov);
     }
 
@@ -1936,6 +2030,322 @@
       a.download = "Perkenalan_Siswa_Kelas5.csv";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+
+    // =========================================================================
+    // PDF PERKENALAN SISWA (1 lembar per siswa, ada ilustrasi)
+    // =========================================================================
+    const BKN_KERTAS = { a4: [210, 297], f4: [215, 330], legal: [216, 356] };
+    const BKN_TEKS = "#26335D";
+
+    function bknRgb(hex) { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+    function bknTint(hex, t) { return bknRgb(hex).map(v => Math.round(v + (255 - v) * t)); }
+    function bknBersih(v) {
+      return String(v === null || v === undefined ? "" : v)
+        .replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"')
+        .replace(/[^\u0020-\u007E\u00A0-\u00FF\u2013\u2014\u2026\u2022]/g, " ")
+        .replace(/\s+/g, " ").trim();
+    }
+    function bknHash(str) { let h = 7; for (const c of String(str)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+
+    function bknBintang(doc, cx, cy, R, hex) {
+      const p = [];
+      for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5; const r = i % 2 ? R * 0.45 : R; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+      const rel = []; for (let i = 1; i < 10; i++) rel.push([p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]]);
+      doc.setFillColor(...(Array.isArray(hex) ? hex : bknRgb(hex)));
+      doc.lines(rel, p[0][0], p[0][1], [1, 1], "F", true);
+    }
+
+    function bknAwan(doc, x, y, s, rgb) {
+      doc.setFillColor(...rgb);
+      doc.circle(x, y, s * 0.5, "F");
+      doc.circle(x + s * 0.55, y - s * 0.3, s * 0.65, "F");
+      doc.circle(x + s * 1.15, y, s * 0.5, "F");
+      doc.roundedRect(x - s * 0.4, y - s * 0.05, s * 2.0, s * 0.55, s * 0.27, s * 0.27, "F");
+    }
+
+    function bknBuku(doc, x, y, s) {
+      doc.setFillColor(...bknRgb("#8E70E9")); doc.roundedRect(x, y, s * 1.5, s, 1, 1, "F");
+      doc.setFillColor(...bknRgb("#FFFFFF")); doc.roundedRect(x + s * 0.1, y + s * 0.12, s * 1.3, s * 0.76, 0.6, 0.6, "F");
+      doc.setDrawColor(...bknRgb("#8E70E9")); doc.setLineWidth(0.3); doc.line(x + s * 0.75, y + s * 0.12, x + s * 0.75, y + s * 0.88);
+      doc.setFillColor(...bknRgb("#FF86B6")); doc.rect(x + s * 1.05, y + s * 0.12, s * 0.2, s * 0.5, "F");
+    }
+
+    function bknPensil(doc, x, y, len) {
+      doc.setFillColor(...bknRgb("#FFCF65")); doc.rect(x, y, len, 3.2, "F");
+      doc.setFillColor(...bknRgb("#FF86B6")); doc.rect(x - 2.4, y, 2.4, 3.2, "F");
+      doc.setFillColor(...bknRgb("#F2C9A0")); doc.lines([[3.4, 1.6], [-3.4, 1.6]], x + len, y, [1, 1], "F", true);
+      doc.setFillColor(...bknRgb("#3A2A3F")); doc.lines([[1.2, 0.55], [-1.2, 0.55]], x + len + 2.2, y + 1.05, [1, 1], "F", true);
+    }
+
+    // Batasi gambar berikutnya agar hanya tampil di dalam lingkaran (panggil saveGraphicsState dulu)
+    function bknKlipLingkaran(doc, cx, cy, r) {
+      const k = 0.5523 * r;
+      doc.moveTo(cx + r, cy);
+      doc.curveTo(cx + r, cy + k, cx + k, cy + r, cx, cy + r);
+      doc.curveTo(cx - k, cy + r, cx - r, cy + k, cx - r, cy);
+      doc.curveTo(cx - r, cy - k, cx - k, cy - r, cx, cy - r);
+      doc.curveTo(cx + k, cy - r, cx + r, cy - k, cx + r, cy);
+      doc.close(); doc.clip(); doc.discardPath();
+    }
+
+    // Avatar smiley netral (cocok untuk laki-laki maupun perempuan); warna & ekspresi ditentukan dari nama
+    function bknAvatar(doc, cx, cy, r, seed) {
+      const warna = ["#FFD84D", "#7EDBC4", "#FF9DC2", "#8DCDF4", "#B49CF0", "#FFB26B"][seed % 6];
+      const ekspresi = (seed >>> 3) % 3; // 0 mata bulat + senyum lebar, 1 mata ^ ^, 2 mata bulat + senyum tipis
+      const gelap = bknRgb("#3A2B2B");
+      // bayangan & wajah
+      doc.setFillColor(...bknTint(warna, 0.2).map((v, i) => Math.round(v * 0.82))); doc.circle(cx, cy + r * 0.06, r * 1.03, "F");
+      doc.setFillColor(...bknRgb(warna)); doc.circle(cx, cy, r, "F");
+      doc.setFillColor(...bknTint(warna, 0.45)); doc.ellipse(cx - r * 0.35, cy - r * 0.55, r * 0.35, r * 0.17, "F");
+      // pipi
+      doc.setFillColor(...bknRgb("#FF8FA3")); doc.circle(cx - r * 0.62, cy + r * 0.28, r * 0.15, "F"); doc.circle(cx + r * 0.62, cy + r * 0.28, r * 0.15, "F");
+      // mata
+      if (ekspresi === 1) {
+        doc.setDrawColor(...gelap); doc.setLineWidth(Math.max(0.5, r * 0.09));
+        doc.setLineCap("round");
+        doc.lines([[r * 0.08, -r * 0.22, r * 0.3, -r * 0.22, r * 0.38, 0]], cx - r * 0.5, cy - r * 0.05, [1, 1], "S");
+        doc.lines([[r * 0.08, -r * 0.22, r * 0.3, -r * 0.22, r * 0.38, 0]], cx + r * 0.12, cy - r * 0.05, [1, 1], "S");
+      } else {
+        doc.setFillColor(...gelap);
+        doc.ellipse(cx - r * 0.33, cy - r * 0.12, r * 0.1, r * 0.15, "F"); doc.ellipse(cx + r * 0.33, cy - r * 0.12, r * 0.1, r * 0.15, "F");
+        doc.setFillColor(255, 255, 255);
+        doc.circle(cx - r * 0.3, cy - r * 0.18, r * 0.035, "F"); doc.circle(cx + r * 0.36, cy - r * 0.18, r * 0.035, "F");
+      }
+      // mulut
+      if (ekspresi === 0) {
+        doc.setFillColor(...bknRgb("#7A2E3A"));
+        doc.lines([[r * 1.0, 0], [-r * 0.1, r * 0.55, -r * 0.9, r * 0.55, -r * 1.0, 0]], cx - r * 0.5, cy + r * 0.2, [1, 1], "F", true);
+        doc.setFillColor(...bknRgb("#FF8FA3")); doc.ellipse(cx, cy + r * 0.52, r * 0.2, r * 0.1, "F");
+      } else {
+        doc.setDrawColor(...gelap); doc.setLineWidth(Math.max(0.5, r * 0.09)); doc.setLineCap("round");
+        doc.lines([[r * 0.15, r * 0.5, r * 0.85, r * 0.5, r * 1.0, 0]], cx - r * 0.5, cy + r * 0.22, [1, 1], "S");
+      }
+      doc.setLineCap("butt");
+    }
+
+    // Kotak berlabel: [label berwarna][isi]; isi dipotong bila terlalu panjang
+    function bknLencana(doc, x, y, w, label, value, hex) {
+      const h = 8.4;
+      doc.setFillColor(...bknTint(hex, 0.78)); doc.roundedRect(x, y, w, h, 4.2, 4.2, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.5);
+      const lw = doc.getTextWidth(label) + 8;
+      doc.setFillColor(...bknRgb(hex)); doc.roundedRect(x, y, lw, h, 4.2, 4.2, "F");
+      doc.setTextColor(255, 255, 255); doc.text(label, x + 4, y + 5.4);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(...bknRgb(BKN_TEKS));
+      let t = bknBersih(value) || "-";
+      const maxW = w - lw - 6;
+      if (doc.getTextWidth(t) > maxW) {
+        while (t.length > 1 && doc.getTextWidth(t + "...") > maxW) t = t.slice(0, -1);
+        t = t.trim() + "...";
+      }
+      doc.text(t, x + lw + 3, y + 5.5);
+      return h;
+    }
+
+    function bknKartuData(d) {
+      const gabung = (a, b) => [bknBersih(a), bknBersih(b)].filter(Boolean).join(", ");
+      const kontak = [];
+      if (d.nomor_hp_orang_tua_wali) kontak.push("HP orang tua/wali: " + bknBersih(d.nomor_hp_orang_tua_wali));
+      if (d.nomor_hp_siswa) kontak.push("HP siswa: " + bknBersih(d.nomor_hp_siswa));
+      if (d.akses_hp) kontak.push("Akses HP: " + bknBersih(d.akses_hp));
+      const mapel = [];
+      if (d.mata_pelajaran_paling_disukai) mapel.push("Paling disukai: " + bknBersih(d.mata_pelajaran_paling_disukai));
+      if (d.mata_pelajaran_paling_tidak_disukai) mapel.push("Paling tidak disukai: " + bknBersih(d.mata_pelajaran_paling_tidak_disukai));
+      let cara = bknBersih(d.preferensi_proses_belajar);
+      if (d.lainnya_preferensi_belajar) cara = (cara ? cara + ". " : "") + "Ide lain: " + bknBersih(d.lainnya_preferensi_belajar);
+      return [
+        { t: "Kegiatan setelah pulang sekolah", c: "#4FA8E8", x: bknBersih(d.kegiatan_setelah_sekolah) },
+        { t: "Jam belajar di rumah", c: "#F2B21F", x: bknBersih(d.waktu_belajar) },
+        { t: "Teman paling dekat di kelas", c: "#FF6FA5", x: bknBersih(d.teman_paling_dekat_di_kelas) },
+        { t: "Di rumah tinggal bersama", c: "#35B99A", x: bknBersih(d.tinggal_bersama_siapa) },
+        { t: "Yang disenangi di sekolah", c: "#4DB56A", x: bknBersih(d.kesukaan_di_sekolah) },
+        { t: "Yang tidak disenangi di sekolah", c: "#F0833F", x: bknBersih(d.ketidaksukaan_di_sekolah) },
+        { t: "Mata pelajaran", c: "#8E70E9", x: mapel.join(". ") },
+        { t: "Belajar seperti apa yang diinginkan", c: "#4FA8E8", x: cara },
+        { t: "Yang membuat semangat belajar", c: "#FF6FA5", x: bknBersih(d.apa_yang_membuatmu_semangat_belajar) },
+        { t: "Kontak", c: "#5B45B0", x: kontak.join(". ") }
+      ].map(k => ({ t: k.t, c: k.c, x: k.x || "-" }));
+    }
+
+    // Susun kartu ke 2 kolom; perkecil huruf sampai muat, lalu potong teks bila masih kurang
+    function bknSusunKartu(doc, items, colW, avail) {
+      const gap = 3.2;
+      const hitung = (fs) => {
+        doc.setFont("helvetica", "normal"); doc.setFontSize(fs);
+        const lh = fs * 0.3528 * 1.38;
+        items.forEach(it => { it.fs = fs; it.lh = lh; it.h = 3.2 + 4.6 + it.lines.length * lh + 3; });
+        const cols = [0, 0], pos = [];
+        items.forEach(it => { const c = cols[0] <= cols[1] ? 0 : 1; pos.push([c, cols[c]]); cols[c] += it.h + gap; });
+        return { cols, pos, max: Math.max(cols[0], cols[1]) - gap };
+      };
+      const wrap = (fs) => { doc.setFont("helvetica", "normal"); doc.setFontSize(fs); items.forEach(it => { it.lines = doc.splitTextToSize(it.x, colW - 9); it.all = it.lines.slice(); }); };
+      let fs = avail > 215 ? 12 : 10.5, res;
+      for (; fs >= 6.5; fs -= 0.5) { wrap(fs); res = hitung(fs); if (res.max <= avail) return res; }
+      fs = 6.5; wrap(fs); res = hitung(fs);
+      let guard = 400;
+      while (res.max > avail && guard-- > 0) {
+        let best = null;
+        items.forEach(it => { if (it.lines.length > 2 && (!best || it.lines.length > best.lines.length)) best = it; });
+        if (!best) break;
+        best.lines = best.lines.slice(0, best.lines.length - 1);
+        let last = best.lines[best.lines.length - 1];
+        best.lines[best.lines.length - 1] = last.replace(/\s*\S{0,3}$/, "") + "...";
+        res = hitung(fs);
+      }
+      return res;
+    }
+
+    function bknGambarHalaman(doc, d, W, H, meta) {
+      const m = 10;
+      const nama = bknBersih(d.nama_lengkap) || "-";
+      const seed = bknHash(nama);
+
+      // latar + hiasan
+      doc.setFillColor(...bknRgb("#F5F0FF")); doc.rect(0, 0, W, H, "F");
+      doc.setFillColor(...bknTint("#FFCF65", 0.72)); doc.circle(W - 4, H - 4, 30, "F");
+      doc.setFillColor(...bknTint("#8DCDF4", 0.65)); doc.circle(2, H * 0.58, 20, "F");
+      doc.setFillColor(...bknTint("#FF86B6", 0.8)); doc.circle(W - 2, H * 0.34, 16, "F");
+
+      // kepala halaman
+      doc.setFillColor(...bknRgb("#5B45B0")); doc.roundedRect(m, m, W - 2 * m, 28, 6, 6, "F");
+      doc.setFillColor(...bknRgb("#7B62D3")); doc.roundedRect(m + 2, m + 2, W - 2 * m - 4, 24, 4.5, 4.5, "F");
+      doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(23);
+      doc.text("KENALAN YUK!", m + 9, m + 14.5);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
+      doc.text(bknBersih("Perkenalan Siswa Kelas 5  |  " + (meta.sekolah || "")), m + 9, m + 21.5);
+      bknAwan(doc, W - m - 36, m + 17, 6, [255, 255, 255]);
+      bknBintang(doc, W - m - 13, m + 9, 4.2, "#FFCF65");
+      bknBintang(doc, W - m - 21, m + 20, 2.8, "#FF9DC2");
+      bknBintang(doc, W - m - 9, m + 19, 2.2, "#7EDBC4");
+
+      // kartu profil: gambar di kiri, nama di kanan
+      const py = m + 34, ph = 50;
+      doc.setFillColor(255, 255, 255); doc.setDrawColor(...bknTint("#8E70E9", 0.55)); doc.setLineWidth(0.5);
+      doc.roundedRect(m, py, W - 2 * m, ph, 6, 6, "FD");
+      const acx = m + 28, acy = py + ph / 2 - 2;
+      doc.setFillColor(...bknTint(["#8DCDF4", "#FFCF65", "#FF86B6", "#7EDBC4"][seed % 4], 0.55)); doc.circle(acx, acy + 2, 21.5, "F");
+      bknAvatar(doc, acx, acy + 2, 15, seed);
+      bknBintang(doc, m + 8, py + 9, 3.2, "#FFCF65");
+      bknBintang(doc, m + 50, py + 41, 2.4, "#FF86B6");
+      bknPensil(doc, m + 6, py + ph - 7.5, 14);
+
+      const nx = m + 58, nw = W - m - nx - 7;
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.5); doc.setTextColor(...bknRgb("#8E70E9"));
+      doc.text("NAMA SISWA", nx, py + 10);
+      let fsN = 26; doc.setFont("helvetica", "bold");
+      for (; fsN >= 13; fsN -= 1) { doc.setFontSize(fsN); if (doc.getTextWidth(nama) <= nw) break; }
+      doc.setFontSize(fsN); doc.setTextColor(...bknRgb("#3A2B86"));
+      let namaBaris = [nama];
+      if (doc.getTextWidth(nama) > nw) { doc.setFontSize(15); namaBaris = doc.splitTextToSize(nama, nw).slice(0, 2); }
+      const dua = namaBaris.length > 1;
+      doc.text(namaBaris, nx, py + (dua ? 19 : 21), { lineHeightFactor: 1.05 });
+      const ly = py + (dua ? 30 : 28);
+      bknLencana(doc, nx, ly, nw, "Cita-cita", d.cita_cita, "#FF6FA5");
+      bknLencana(doc, nx, ly + 11, nw, "Hobi", d.hobi, "#35B99A");
+
+      // kartu isian
+      const y0 = py + ph + 6, yMax = H - m - 14, avail = yMax - y0;
+      const gap = 3.2, colW = (W - 2 * m - gap) / 2;
+      const items = bknKartuData(d);
+      const res = bknSusunKartu(doc, items, colW, avail);
+      items.forEach((it, i) => {
+        const [c, off] = res.pos[i];
+        const x = m + c * (colW + gap), y = y0 + off;
+        doc.setFillColor(...bknTint(it.c, 0.88)); doc.setDrawColor(...bknTint(it.c, 0.5)); doc.setLineWidth(0.35);
+        doc.roundedRect(x, y, colW, it.h, 3.2, 3.2, "FD");
+        doc.setFillColor(...bknRgb(it.c)); doc.circle(x + 4.6, y + 5.1, 1.4, "F");
+        doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(...bknRgb(it.c).map(v => Math.round(v * 0.62)));
+        doc.text(it.t, x + 8, y + 5.9);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(it.fs); doc.setTextColor(...bknRgb(BKN_TEKS));
+        doc.text(it.lines, x + 4.6, y + 11.3, { lineHeightFactor: 1.38 });
+      });
+
+      // hiasan bawah bila masih banyak ruang kosong
+      const sisa = yMax - (y0 + res.max);
+      if (sisa > 50) {
+        const bh = Math.min(sisa - 8, 48), by = yMax - bh, bw = W - 2 * m;
+        doc.setFillColor(...bknTint("#8E70E9", 0.86)); doc.setDrawColor(...bknTint("#8E70E9", 0.5)); doc.setLineWidth(0.4);
+        doc.roundedRect(m, by, bw, bh, 6, 6, "FD");
+        const ar = Math.min(bh * 0.24, 11), ay = by + bh * 0.5;
+        [0, 1, 2].forEach(i => bknAvatar(doc, m + bw * (0.1 + i * 0.12), ay + (i === 1 ? -2 : 1), ar, bknHash(nama) + i * 7 + i));
+        bknAwan(doc, m + bw * 0.4, by + bh * 0.28, 4.5, [255, 255, 255]);
+        bknBintang(doc, m + bw * 0.88, by + bh * 0.2, 3.2, "#FFCF65");
+        bknBintang(doc, W - m - 10, by + 9, 3, "#FF86B6");
+        bknBintang(doc, W - m - 22, by + bh - 9, 2.4, "#7EDBC4");
+        doc.setFont("helvetica", "bold"); doc.setFontSize(14); doc.setTextColor(...bknRgb("#3A2B86"));
+        doc.text("Senang berkenalan denganmu!", m + bw * 0.64, by + bh * 0.52, { align: "center" });
+        doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(...bknRgb("#6B6F94"));
+        doc.text("Ayo belajar bersama di Kelas 5", m + bw * 0.64, by + bh * 0.52 + 7, { align: "center" });
+        bknBuku(doc, W - m - 28, by + bh - 17, 8);
+        bknPensil(doc, m + bw * 0.64 - 6, by + bh - 9, 12);
+      }
+
+      // kaki halaman
+      const fy = H - m - 6;
+      doc.setDrawColor(...bknTint("#8E70E9", 0.5)); doc.setLineWidth(0.3);
+      doc.setLineDashPattern([1.2, 1.2], 0); doc.line(m, fy - 4.5, W - m, fy - 4.5); doc.setLineDashPattern([], 0);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(...bknRgb("#6B6F94"));
+      const kiri = bknBersih("Guru Kelas: " + (meta.guru || "-") + (meta.tahun ? "  |  TA " + meta.tahun : ""));
+      doc.text(kiri, m + 1, fy);
+      const kanan = bknBersih("Diisi: " + (d.timestamp || "-") + "  |  Dicetak: " + meta.tanggalCetak);
+      doc.text(kanan, W - m - 1, fy, { align: "right" });
+      bknBintang(doc, W / 2, fy - 1.2, 2.2, "#FFCF65");
+    }
+
+    function bknBuatPdf(list, kertas, namaFile, meta) {
+      const { jsPDF } = window.jspdf;
+      const [W, H] = BKN_KERTAS[kertas] || BKN_KERTAS.a4;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: [W, H] });
+      list.forEach((d, i) => {
+        if (i > 0) doc.addPage([W, H], "portrait");
+        bknGambarHalaman(doc, d, W, H, meta);
+      });
+      doc.save(namaFile);
+    }
+
+    function bknMeta() {
+      return {
+        sekolah: schoolConfig.NAMA_SEKOLAH || "", guru: schoolConfig.GURU_KELAS || "", tahun: schoolConfig.TAHUN_AJARAN || "",
+        tanggalCetak: new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })
+      };
+    }
+    function bknKertasDipilih() { const el = document.getElementById("bkn-kertas"); return el ? el.value : "a4"; }
+
+    function unduhPdfBerkenalan(idx) {
+      const d = berkenalanList[idx];
+      if (!d) return;
+      if (!window.jspdf) { showToastPortal("Pustaka PDF belum termuat. Periksa internet lalu coba lagi."); return; }
+      try {
+        const nm = String(d.nama_lengkap || "siswa").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "");
+        bknBuatPdf([d], bknKertasDipilih(), "Perkenalan_" + nm + ".pdf", bknMeta());
+      } catch (e) { console.error(e); showToastPortal("Gagal membuat PDF."); }
+    }
+
+    function unduhPdfBerkenalanSemua() {
+      if (!berkenalanList.length) { showToastPortal("Belum ada data untuk dicetak."); return; }
+      if (!window.jspdf) { showToastPortal("Pustaka PDF belum termuat. Periksa internet lalu coba lagi."); return; }
+      try {
+        const urut = berkenalanList.slice().sort((a, b) => String(a.nama_lengkap).localeCompare(String(b.nama_lengkap), "id"));
+        bknBuatPdf(urut, bknKertasDipilih(), "Perkenalan_Siswa_Kelas5.pdf", bknMeta());
+      } catch (e) { console.error(e); showToastPortal("Gagal membuat PDF."); }
+    }
+
+    async function hapusBerkenalan(idx) {
+      const d = berkenalanList[idx];
+      if (!d) return;
+      if (!confirm("Hapus perkenalan " + (d.nama_lengkap || "siswa ini") + "?\n\nData di sheet Berkenalan juga ikut terhapus dan tidak bisa dikembalikan.")) return;
+      try {
+        const res = await callApi({ action: "deleteBerkenalan", username: currentUser.username, password: sessionStorage.getItem("portal_pass") || "", id_pengiriman: d.id_pengiriman });
+        if (res && res.status === "success") {
+          berkenalanList = berkenalanList.filter(x => x !== d);
+          const mo = document.getElementById("bkn-modal"); if (mo) mo.remove();
+          renderTabelBerkenalan(); renderStatBerkenalan();
+          showToastPortal("🗑️ Data perkenalan dihapus.");
+        } else {
+          showToastPortal((res && res.message) || "Gagal menghapus data.");
+        }
+      } catch (err) { showToastPortal("Gagal terhubung ke server."); }
     }
 
     function setLiburData(list) {
@@ -2927,6 +3337,16 @@ function doPost(e) {
       return jsonResponse(backupFolderInduk());
     } else if (action === 'submitBerkenalan') {
       return jsonResponse(submitBerkenalan(payload.record));
+    } else if (action === 'getHistoriLogin') {
+      return jsonResponse(getHistoriLogin(payload.username, payload.password));
+    } else if (action === 'getAkunSiswa') {
+      return jsonResponse(getAkunSiswa(payload.username, payload.password));
+    } else if (action === 'generateAkunSiswa') {
+      return jsonResponse(generateAkunSiswa(payload.username, payload.password, !!payload.resetAll));
+    } else if (action === 'setDaftarSiswa') {
+      return jsonResponse(setDaftarSiswa(payload.username, payload.password, payload.names));
+    } else if (action === 'deleteBerkenalan') {
+      return jsonResponse(deleteBerkenalan(payload.username, payload.password, payload.id_pengiriman));
     } else if (action === 'getBerkenalan') {
       return jsonResponse(getBerkenalan(payload.username, payload.password));
     } else if (action === 'getStudentDashboard') {
@@ -3021,11 +3441,17 @@ function bersihkanTeksBerkenalan(val, maxLen) {
 function submitBerkenalan(rec) {
   if (!rec || typeof rec !== 'object') return { status: 'error', message: 'Data perkenalan tidak valid.' };
   const nama = bersihkanTeksBerkenalan(rec.nama_lengkap, 120);
-  const hpOrtu = bersihkanTeksBerkenalan(rec.nomor_hp_orang_tua_wali, 30);
-  const jamBelajar = bersihkanTeksBerkenalan(rec.waktu_belajar, 100);
-  if (!nama) return { status: 'error', message: 'Nama lengkap wajib diisi.' };
-  if (!hpOrtu) return { status: 'error', message: 'Nomor HP orang tua/wali wajib diisi.' };
-  if (!jamBelajar) return { status: 'error', message: 'Jam belajar wajib diisi.' };
+  if (!nama) return { status: 'error', message: 'Nama wajib dipilih.' };
+  // Semua pertanyaan wajib diisi (kolom "lainnya" hanya wajib bila memilih "Lainnya")
+  const wajib = ['hobi', 'cita_cita', 'akses_hp', 'nomor_hp_siswa', 'nomor_hp_orang_tua_wali', 'kegiatan_setelah_sekolah', 'waktu_belajar',
+    'teman_paling_dekat_di_kelas', 'tinggal_bersama_siapa', 'kesukaan_di_sekolah', 'ketidaksukaan_di_sekolah',
+    'mata_pelajaran_paling_disukai', 'mata_pelajaran_paling_tidak_disukai', 'preferensi_proses_belajar', 'apa_yang_membuatmu_semangat_belajar'];
+  for (let i = 0; i < wajib.length; i++) {
+    if (!bersihkanTeksBerkenalan(rec[wajib[i]], 1000)) return { status: 'error', message: 'Semua pertanyaan wajib diisi. Ada yang belum terisi, coba periksa lagi ya.' };
+  }
+  if (String(rec.preferensi_proses_belajar || '').indexOf('Lainnya') !== -1 && !bersihkanTeksBerkenalan(rec.lainnya_preferensi_belajar, 1000)) {
+    return { status: 'error', message: 'Ide belajar lainnya wajib diisi karena kamu memilih "Lainnya".' };
+  }
 
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -3070,9 +3496,32 @@ function submitBerkenalan(rec) {
   }
 }
 
+function deleteBerkenalan(username, password, idKirim) {
+  if (!verifikasiGuru(username, password)) {
+    return { status: 'error', message: 'Akses ditolak. Hanya guru yang dapat menghapus data perkenalan.' };
+  }
+  const id = String(idKirim || '').trim();
+  if (!id) return { status: 'error', message: 'ID data tidak ditemukan.' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = getDbSpreadsheet().getSheetByName(SHEET_BERKENALAN);
+    if (!sh || sh.getLastRow() < 2) return { status: 'error', message: 'Data perkenalan tidak ditemukan.' };
+    const ids = sh.getRange(2, 2, sh.getLastRow() - 1, 1).getDisplayValues();
+    for (let i = 0; i < ids.length; i++) {
+      if (String(ids[i][0]) === id) {
+        sh.deleteRow(i + 2);
+        return { status: 'success', message: 'Data perkenalan berhasil dihapus.' };
+      }
+    }
+    return { status: 'error', message: 'Data sudah tidak ada (mungkin sudah dihapus).' };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function getBerkenalan(username, password) {
-  const auth = handleLogin(username, password);
-  if (!auth || auth.status !== 'success' || !auth.user || auth.user.role !== 'GURU') {
+  if (!verifikasiGuru(username, password)) {
     return { status: 'error', message: 'Akses ditolak. Hanya guru yang dapat melihat data perkenalan.' };
   }
   const ss = getDbSpreadsheet();
@@ -3087,6 +3536,204 @@ function getBerkenalan(username, password) {
     items.push(o);
   }
   return { status: 'success', items: items };
+}
+
+// ============================================================================
+// LOGIN SISWA: histori login, generate akun, lihat akun, ganti daftar siswa
+// ============================================================================
+const SHEET_HISTORI_LOGIN = 'Histori_Login';
+const HEADER_AKUN_LOGIN = ['Role', 'Username', 'Password', 'Nama_Lengkap', 'No_Urut', 'NIS'];
+
+function verifikasiGuru(username, password) {
+  const a = handleLoginCore(username, password);
+  return !!(a && a.status === 'success' && a.user && a.user.role === 'GURU');
+}
+
+function amankanTeksSheet(v, maxLen) {
+  let t = String(v === null || v === undefined ? '' : v).replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F]/g, '').trim();
+  if (t.length > (maxLen || 200)) t = t.slice(0, maxLen || 200);
+  if (/^[=+\\-@]/.test(t)) t = "'" + t;
+  return t;
+}
+
+// Login yang dipakai aplikasi: sama seperti handleLoginCore + mencatat histori (password TIDAK pernah dicatat)
+function handleLogin(username, password) {
+  const res = handleLoginCore(username, password);
+  try {
+    const ss = getDbSpreadsheet();
+    let sh = ss.getSheetByName(SHEET_HISTORI_LOGIN);
+    if (!sh) {
+      sh = ss.insertSheet(SHEET_HISTORI_LOGIN);
+      sh.appendRow(['Waktu_Login', 'Role', 'Username', 'NIS', 'Nama_Pengguna', 'Status', 'Keterangan']);
+      sh.setFrozenRows(1);
+    }
+    const waktu = Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyy-MM-dd HH:mm:ss');
+    if (res && res.status === 'success' && res.user) {
+      const u = res.user;
+      const guru = u.role === 'GURU';
+      sh.appendRow([waktu, u.role, amankanTeksSheet(u.username, 60), guru ? '-' : amankanTeksSheet(u.nis || u.username, 60), amankanTeksSheet(u.nama, 120), 'BERHASIL', guru ? 'Login Guru' : 'Login Siswa']);
+    } else if (String(username || '').trim()) {
+      sh.appendRow([waktu, '-', amankanTeksSheet(username, 60), '-', '-', 'GAGAL', 'Username atau password salah']);
+    }
+  } catch (err) {
+    // pencatatan tidak boleh menggagalkan login
+  }
+  return res;
+}
+
+function getHistoriLogin(username, password) {
+  if (!verifikasiGuru(username, password)) return { status: 'error', message: 'Akses ditolak. Hanya guru yang dapat melihat histori login.', rows: [] };
+  const sh = getDbSpreadsheet().getSheetByName(SHEET_HISTORI_LOGIN);
+  if (!sh || sh.getLastRow() < 2) return { status: 'success', rows: [] };
+  const last = sh.getLastRow();
+  const n = Math.min(300, last - 1);
+  const vals = sh.getRange(last - n + 1, 1, n, 7).getDisplayValues();
+  const rows = [];
+  for (let i = vals.length - 1; i >= 0; i--) {
+    const r = vals[i];
+    if (!String(r[0] || '').trim() && !String(r[2] || '').trim()) continue;
+    rows.push({ waktu: r[0], role: r[1], username: String(r[2]).replace(/^'/, ''), nis: r[3], nama: r[4], status: r[5], keterangan: r[6] });
+  }
+  return { status: 'success', rows: rows };
+}
+
+function getDaftarSiswaDb() {
+  const sh = getDbSpreadsheet().getSheetByName('Data_Siswa');
+  const out = [];
+  if (!sh || sh.getLastRow() < 2) return out;
+  const vals = sh.getRange(2, 1, sh.getLastRow() - 1, 4).getValues();
+  for (let i = 0; i < vals.length; i++) {
+    const nama = String(vals[i][1] || '').trim();
+    if (!nama) continue;
+    const no = vals[i][0] !== '' && vals[i][0] !== null ? vals[i][0] : (out.length + 1);
+    out.push({ no: no, nama: nama, nisn: String(vals[i][2] || '').trim(), nis: String(vals[i][3] === null || vals[i][3] === undefined ? '' : vals[i][3]).trim() });
+  }
+  return out;
+}
+
+function usernameSiswaDariData(s) {
+  return s.nis ? String(s.nis).trim() : ('siswa' + String(s.no).padStart(2, '0'));
+}
+
+function buatPasswordSiswa(username) {
+  const abj = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let acak = '';
+  for (let i = 0; i < 3; i++) acak += abj.charAt(Math.floor(Math.random() * abj.length));
+  const angka = String(username).replace(/\\D/g, '');
+  return 'K5' + angka + acak;
+}
+
+function getAkunSiswa(username, password) {
+  if (!verifikasiGuru(username, password)) return { status: 'error', message: 'Akses ditolak. Hanya guru yang dapat melihat akun siswa.', items: [] };
+  const sh = getDbSpreadsheet().getSheetByName('Akun_Login');
+  const items = [];
+  if (sh && sh.getLastRow() >= 2) {
+    const vals = sh.getRange(2, 1, sh.getLastRow() - 1, 6).getValues();
+    vals.forEach(r => {
+      const role = String(r[0] || '').trim().toUpperCase();
+      const user = String(r[1] === null || r[1] === undefined ? '' : r[1]).trim();
+      if (role === 'GURU' || !user) return;
+      items.push({ no: r[4], nama: String(r[3] || '').trim(), username: user, password: String(r[2] === null || r[2] === undefined ? '' : r[2]).trim(), nis: String(r[5] || '').trim() });
+    });
+  }
+  const jumlahSiswa = getDaftarSiswaDb().length;
+  return { status: 'success', items: items, jumlahSiswa: jumlahSiswa };
+}
+
+function generateAkunSiswa(username, password, resetAll) {
+  if (!verifikasiGuru(username, password)) return { status: 'error', message: 'Akses ditolak. Hanya guru yang dapat membuat akun siswa.' };
+  const siswa = getDaftarSiswaDb();
+  if (!siswa.length) return { status: 'error', message: 'Daftar siswa masih kosong. Isi dulu daftar siswa (tombol "Ganti Daftar Siswa").' };
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const ss = getDbSpreadsheet();
+    let sh = ss.getSheetByName('Akun_Login');
+    if (!sh) {
+      sh = ss.insertSheet('Akun_Login');
+      sh.appendRow(HEADER_AKUN_LOGIN);
+      // jaga agar guru yang sedang login tetap bisa masuk setelah sheet dibuat
+      const auth = handleLoginCore(username, password);
+      const namaGuru = (auth && auth.user && auth.user.nama) || 'Guru Kelas';
+      sh.appendRow(['GURU', String(username).trim(), String(password).trim(), namaGuru, '', '']);
+    }
+    const last = sh.getLastRow();
+    const data = last >= 2 ? sh.getRange(2, 1, last - 1, 6).getValues() : [];
+    const adaUser = {};
+    data.forEach((r, i) => { const u = String(r[1] === null || r[1] === undefined ? '' : r[1]).trim().toLowerCase(); if (u) adaUser[u] = i; });
+
+    let dibuat = 0, dilewati = 0, direset = 0;
+    const baru = [];
+    siswa.forEach(s => {
+      const uname = usernameSiswaDariData(s);
+      const key = uname.toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(adaUser, key)) {
+        const idx = adaUser[key];
+        const role = String(data[idx][0] || '').trim().toUpperCase();
+        if (role === 'GURU') { dilewati++; return; }
+        if (resetAll) {
+          sh.getRange(idx + 2, 3).setNumberFormat('@').setValue(buatPasswordSiswa(uname));
+          sh.getRange(idx + 2, 4).setValue(s.nama);
+          direset++;
+        } else { dilewati++; }
+      } else {
+        baru.push(['SISWA', uname, buatPasswordSiswa(uname), s.nama, s.no, s.nis || uname]);
+        dibuat++;
+      }
+    });
+    if (baru.length) {
+      const target = Math.max(sh.getLastRow(), 1) + 1;
+      sh.getRange(target, 2, baru.length, 2).setNumberFormat('@');
+      sh.getRange(target, 6, baru.length, 1).setNumberFormat('@');
+      sh.getRange(target, 1, baru.length, 6).setValues(baru);
+    }
+    return { status: 'success', dibuat: dibuat, dilewati: dilewati, direset: direset, total: siswa.length,
+      message: 'Selesai. Akun baru: ' + dibuat + ', sudah ada (dilewati): ' + dilewati + (resetAll ? ', password direset: ' + direset : '') + '.' };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// Mengganti daftar siswa kelas (Data_Siswa & Informasi_Siswa) dan menghapus akun siswa lama
+function setDaftarSiswa(username, password, names) {
+  if (!verifikasiGuru(username, password)) return { status: 'error', message: 'Akses ditolak. Hanya guru yang dapat mengganti daftar siswa.' };
+  const seen = {};
+  const bersih = [];
+  (Array.isArray(names) ? names : []).forEach(n => {
+    const t = String(n || '').replace(/[\\u0000-\\u001F]/g, ' ').replace(/\\s+/g, ' ').replace(/^[=+\\-@'\\s]+/, '').trim().slice(0, 120);
+    const k = t.toLowerCase();
+    if (t && !seen[k]) { seen[k] = true; bersih.push(t); }
+  });
+  if (!bersih.length) return { status: 'error', message: 'Daftar nama kosong.' };
+  if (bersih.length > 80) return { status: 'error', message: 'Maksimal 80 siswa.' };
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const ss = getDbSpreadsheet();
+    const baris = bersih.map((n, i) => [i + 1, n]);
+    ['Data_Siswa', 'Informasi_Siswa'].forEach(nm => {
+      const sh = ss.getSheetByName(nm);
+      if (!sh) return;
+      const last = sh.getLastRow();
+      if (last >= 2) sh.getRange(2, 1, last - 1, Math.max(sh.getLastColumn(), 2)).clearContent();
+      sh.getRange(2, 1, baris.length, 2).setValues(baris);
+    });
+    const akun = ss.getSheetByName('Akun_Login');
+    let akunDihapus = 0;
+    if (akun && akun.getLastRow() >= 2) {
+      const last = akun.getLastRow();
+      const vals = akun.getRange(2, 1, last - 1, 6).getValues();
+      const guruRows = vals.filter(r => String(r[0] || '').trim().toUpperCase() === 'GURU');
+      akunDihapus = vals.filter(r => String(r[0] || '').trim().toUpperCase() !== 'GURU' && String(r[1] || '').trim()).length;
+      akun.getRange(2, 1, last - 1, 6).clearContent();
+      if (guruRows.length) akun.getRange(2, 1, guruRows.length, 6).setValues(guruRows);
+    }
+    return { status: 'success', jumlah: bersih.length, akunDihapus: akunDihapus, message: 'Daftar siswa diganti (' + bersih.length + ' siswa). Akun siswa lama dihapus: ' + akunDihapus + '.' };
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function jsonResponse(obj) {
@@ -3104,7 +3751,7 @@ function getOrCreateMediaFolder() {
   return folder;
 }
 
-function handleLogin(username, password) {
+function handleLoginCore(username, password) {
   const ss = getDbSpreadsheet();
   let sheet = ss.getSheetByName('Akun_Login');
   const uInput = String(username || '').trim().toLowerCase();
@@ -5366,24 +6013,158 @@ function replacePlaceholdersInDocument(doc, mapObj) {
       if (!tbody) return;
       tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-500">Memuat histori login...</td></tr>`;
       try {
-        const res = await callApi({ action: "getHistoriLogin" });
-        const rows = (res && res.rows) ? res.rows : [];
+        const res = await callApi({ action: "getHistoriLogin", username: currentUser.username, password: sessionStorage.getItem("portal_pass") || "" });
+        if (!res || res.status !== "success") {
+          tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-rose-600">${bknEsc((res && res.message) || "Gagal memuat histori login.")}</td></tr>`;
+          return;
+        }
+        const rows = res.rows || [];
         if (!rows.length) {
           tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-400">Belum ada catatan histori login.</td></tr>`;
           return;
         }
         tbody.innerHTML = rows.map(r => `
           <tr>
-            <td class="py-2 px-3 font-medium text-slate-700">${r.waktu || "-"}</td>
-            <td class="py-2 px-3 font-bold text-blue-800">${r.role || "-"}</td>
-            <td class="py-2 px-3">${r.username || "-"}</td>
-            <td class="py-2 px-3 font-semibold text-slate-800">${r.nama || "-"}</td>
-            <td class="py-2 px-3 font-bold ${r.status === 'BERHASIL' ? 'text-emerald-700' : 'text-rose-600'}">${r.status || "-"}</td>
+            <td class="py-2 px-3 font-medium text-slate-700 whitespace-nowrap">${bknEsc(r.waktu || "-")}</td>
+            <td class="py-2 px-3 font-bold text-blue-800">${bknEsc(r.role || "-")}</td>
+            <td class="py-2 px-3">${bknEsc(r.username || "-")}</td>
+            <td class="py-2 px-3 font-semibold text-slate-800">${bknEsc(r.nama || "-")}</td>
+            <td class="py-2 px-3 font-bold ${r.status === 'BERHASIL' ? 'text-emerald-700' : 'text-rose-600'}">${bknEsc(r.status || "-")}</td>
           </tr>
         `).join("");
       } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-rose-600">Gagal memuat histori login: ${err.message}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-rose-600">Gagal memuat histori login: ${bknEsc(err.message)}</td></tr>`;
       }
+    }
+
+    // =========================================================================
+    // LOGIKA GURU: LOGIN SISWA (generate akun, lihat akun)
+    // =========================================================================
+    let akunSiswaList = [];
+    let jumlahSiswaDb = 0;
+    function kredGuru() { return { username: currentUser.username, password: sessionStorage.getItem("portal_pass") || "" }; }
+
+    async function loadAkunSiswa() {
+      const tbody = document.getElementById("lgn-tbody");
+      tbody.innerHTML = '<tr><td colspan="5" class="py-4 text-center text-slate-400">Memuat akun siswa...</td></tr>';
+      try {
+        const res = await callApi({ action: "getAkunSiswa", ...kredGuru() });
+        if (res && res.status === "success") {
+          akunSiswaList = res.items || [];
+          jumlahSiswaDb = res.jumlahSiswa || 0;
+          document.getElementById("lgn-stat-siswa").textContent = jumlahSiswaDb;
+          document.getElementById("lgn-stat-akun").textContent = akunSiswaList.length;
+          renderAkunSiswa();
+        } else {
+          tbody.innerHTML = '<tr><td colspan="5" class="py-4 text-center text-rose-600">' + bknEsc((res && res.message) || "Gagal memuat akun siswa. Coba login ulang.") + '</td></tr>';
+        }
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-4 text-center text-rose-600">Gagal terhubung ke server.</td></tr>';
+      }
+    }
+
+    function renderAkunSiswa() {
+      const tbody = document.getElementById("lgn-tbody");
+      const tampil = document.getElementById("lgn-show-pass").checked;
+      const q = bknNorm((document.getElementById("lgn-cari") || {}).value || "");
+      const rows = akunSiswaList.filter(a => !q || bknNorm(a.nama + " " + a.username).indexOf(q) !== -1);
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-4 text-center text-slate-400">' + (akunSiswaList.length ? "Tidak ada hasil pencarian." : 'Belum ada akun siswa. Klik "Generate Akun Siswa".') + '</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map((a, i) => {
+        const idx = akunSiswaList.indexOf(a);
+        return '<tr class="hover:bg-cyan-50/40">' +
+          '<td class="py-2 px-3 text-slate-400">' + (i + 1) + '</td>' +
+          '<td class="py-2 px-3 font-semibold text-slate-900">' + bknEsc(a.nama) + '</td>' +
+          '<td class="py-2 px-3 font-mono">' + bknEsc(a.username) + '</td>' +
+          '<td class="py-2 px-3 font-mono">' + (tampil ? bknEsc(a.password) : "••••••••") + '</td>' +
+          '<td class="py-2 px-3"><button onclick="salinAkunSiswa(' + idx + ')" class="px-2.5 py-1 rounded-lg bg-cyan-100 text-cyan-800 font-bold text-xs hover:bg-cyan-200">Salin</button></td>' +
+          '</tr>';
+      }).join("");
+    }
+
+    async function salinAkunSiswa(idx) {
+      const a = akunSiswaList[idx];
+      if (!a) return;
+      const teks = a.nama + "\nUsername: " + a.username + "\nPassword: " + a.password;
+      try { await navigator.clipboard.writeText(teks); showToastPortal("📋 Akun " + a.nama + " disalin."); }
+      catch (e) { showToastPortal("Gagal menyalin. Tampilkan password lalu salin manual."); }
+    }
+
+    function toggleRosterLogin() {
+      const p = document.getElementById("lgn-roster-panel");
+      p.classList.toggle("hidden");
+    }
+    function isiRosterDariForm() {
+      document.getElementById("lgn-roster-text").value = BKN_ROSTER.join("\n");
+    }
+
+    async function simpanDaftarSiswaGuru() {
+      const names = document.getElementById("lgn-roster-text").value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      if (!names.length) { showToastPortal("Daftar nama masih kosong."); return; }
+      if (!confirm("Ganti daftar siswa menjadi " + names.length + " nama?\n\nDaftar siswa lama diganti dan SEMUA akun login siswa lama dihapus. Akun guru tidak terpengaruh.")) return;
+      showLoading("Menyimpan daftar siswa...");
+      try {
+        const res = await callApi({ action: "setDaftarSiswa", ...kredGuru(), names: names });
+        hideLoading();
+        if (res && res.status === "success") {
+          showToastPortal("✅ " + res.message);
+          document.getElementById("lgn-roster-panel").classList.add("hidden");
+          try { const init = await callApi({ action: "getInitialData" }); if (init && init.status === "success") siswaList = init.siswa || siswaList; } catch (e) {}
+          await loadAkunSiswa();
+        } else { showToastPortal((res && res.message) || "Gagal menyimpan daftar siswa."); }
+      } catch (err) { hideLoading(); showToastPortal("Gagal terhubung ke server."); }
+    }
+
+    async function generateAkunSiswaGuru(resetAll) {
+      if (resetAll && !confirm("Reset SEMUA password siswa?\n\nPassword lama tidak berlaku lagi dan harus dibagikan ulang ke siswa.")) return;
+      showLoading(resetAll ? "Mereset password siswa..." : "Membuat akun siswa...");
+      try {
+        const res = await callApi({ action: "generateAkunSiswa", ...kredGuru(), resetAll: !!resetAll });
+        hideLoading();
+        if (res && res.status === "success") {
+          showToastPortal("✅ " + res.message);
+          document.getElementById("lgn-show-pass").checked = true;
+          await loadAkunSiswa();
+        } else { showToastPortal((res && res.message) || "Gagal membuat akun siswa."); }
+      } catch (err) { hideLoading(); showToastPortal("Gagal terhubung ke server."); }
+    }
+
+    function unduhCsvAkunSiswa() {
+      if (!akunSiswaList.length) { showToastPortal("Belum ada akun untuk diunduh."); return; }
+      const q = v => '"' + String(v || "").replace(/"/g, '""') + '"';
+      const lines = ['"No","Nama","Username","Password"'].concat(akunSiswaList.map((a, i) => [i + 1, q(a.nama), q(a.username), q(a.password)].join(",")));
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+      const el = document.createElement("a");
+      el.href = URL.createObjectURL(blob); el.download = "Akun_Login_Siswa_Kelas5.csv";
+      document.body.appendChild(el); el.click(); el.remove();
+      setTimeout(() => URL.revokeObjectURL(el.href), 2000);
+    }
+
+    function unduhPdfAkunSiswa() {
+      if (!akunSiswaList.length) { showToastPortal("Belum ada akun untuk dicetak."); return; }
+      if (!window.jspdf) { showToastPortal("Pustaka PDF belum termuat. Periksa internet lalu coba lagi."); return; }
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+        doc.setFont("helvetica", "bold"); doc.setFontSize(15);
+        doc.text("Daftar Akun Login Siswa Kelas 5", 105, 16, { align: "center" });
+        doc.setFont("helvetica", "normal"); doc.setFontSize(10);
+        doc.text(bknBersih((schoolConfig.NAMA_SEKOLAH || "") + "  |  TA " + (schoolConfig.TAHUN_AJARAN || "")), 105, 22, { align: "center" });
+        doc.autoTable({
+          startY: 28,
+          head: [["No", "Nama", "Username", "Password"]],
+          body: akunSiswaList.map((a, i) => [i + 1, bknBersih(a.nama), a.username, a.password]),
+          styles: { fontSize: 10, cellPadding: 2.4 },
+          headStyles: { fillColor: [14, 116, 144] },
+          columnStyles: { 0: { cellWidth: 12 }, 2: { font: "courier" }, 3: { font: "courier" } }
+        });
+        const y = doc.lastAutoTable.finalY + 8;
+        doc.setFontSize(8.5); doc.setTextColor(110);
+        doc.text("Dokumen rahasia. Bagikan username dan password kepada masing-masing siswa secara pribadi.", 14, y);
+        doc.save("Akun_Login_Siswa_Kelas5.pdf");
+      } catch (e) { console.error(e); showToastPortal("Gagal membuat PDF."); }
     }
 
     function tampilkanInfoBackup(res) {
