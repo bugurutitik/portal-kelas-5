@@ -474,7 +474,7 @@
   <main id="view-guru" class="hidden flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-5">
 
     <!-- PEMILIH MODUL UTAMA GURU -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 no-print">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 no-print">
       <button onclick="switchGuruMainModule('murid')" id="main-mod-btn-murid"
         class="p-2.5 rounded-xl bg-white text-slate-800 shadow-xs border-2 border-slate-200 hover:border-emerald-600 flex items-center gap-2 text-left transition">
         <span class="text-lg bg-emerald-50 p-1.5 rounded-lg shrink-0">🧑‍🎓</span>
@@ -511,15 +511,6 @@
         </div>
       </button>
 
-      <button onclick="switchGuruMainModule('login')" id="main-mod-btn-login"
-        class="p-2.5 rounded-xl bg-white text-slate-800 shadow-xs border-2 border-slate-200 hover:border-cyan-600 flex items-center gap-2 text-left transition">
-        <span class="text-lg bg-cyan-50 p-1.5 rounded-lg shrink-0">🔑</span>
-        <div>
-          <p class="font-kids text-xs sm:text-sm font-bold leading-tight">Login Murid</p>
-          <p class="text-[11px] text-slate-500 mt-0.5 leading-tight hidden sm:block">Akun, password & histori login</p>
-        </div>
-      </button>
-
       <button onclick="switchGuruMainModule('backup')" id="main-mod-btn-backup"
         class="p-2.5 rounded-xl bg-white text-slate-800 shadow-xs border-2 border-slate-200 hover:border-indigo-500 flex items-center gap-2 text-left transition">
         <span class="text-lg bg-indigo-50 p-1.5 rounded-lg shrink-0">💾</span>
@@ -528,6 +519,7 @@
           <p class="text-[11px] text-slate-500 mt-0.5 leading-tight hidden sm:block">Unduh cadangan Google Sheet & Apps Script</p>
         </div>
       </button>
+
     </div>
 
     <!-- =================================================================== -->
@@ -842,9 +834,10 @@
     <!-- MODUL GURU C: BACKUP LENGKAP FOLDER INDUK & APPS SCRIPT              -->
     <!-- =================================================================== -->
     <div id="guru-module-murid" class="hidden space-y-4 no-print">
-      <div class="bg-white p-1.5 rounded-2xl shadow-xs border border-slate-200 flex gap-1.5">
-        <button onclick="switchMuridTab('info')" id="murid-tab-btn-info" class="flex-1 px-3 py-2 rounded-xl text-sm font-bold bg-emerald-700 text-white transition">🧑‍🎓 Informasi Murid</button>
-        <button onclick="switchMuridTab('diagnostik')" id="murid-tab-btn-diagnostik" class="flex-1 px-3 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">🧭 Diagnostik Awal</button>
+      <div class="bg-white p-1.5 rounded-2xl shadow-xs border border-slate-200 flex flex-wrap gap-1.5">
+        <button onclick="switchMuridTab('info')" id="murid-tab-btn-info" class="flex-1 min-w-[9rem] px-3 py-2 rounded-xl text-sm font-bold bg-emerald-700 text-white transition">🧑‍🎓 Informasi Murid</button>
+        <button onclick="switchMuridTab('diagnostik')" id="murid-tab-btn-diagnostik" class="flex-1 min-w-[9rem] px-3 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">🧭 Diagnostik Awal</button>
+        <button onclick="switchMuridTab('login')" id="murid-tab-btn-login" class="flex-1 min-w-[9rem] px-3 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">🔑 Login Murid</button>
       </div>
 
       <div id="murid-tab-info" class="space-y-4">
@@ -932,9 +925,8 @@
         </div>
       </div>
       </div>
-    </div>
 
-    <div id="guru-module-login" class="hidden space-y-4 no-print">
+    <div id="murid-tab-login" class="hidden space-y-4">
       <div class="bg-white p-5 rounded-2xl shadow-xs border border-slate-200 space-y-4">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -979,12 +971,17 @@
           <h3 class="font-bold text-slate-900 text-base">📒 Akun Login Murid</h3>
           <div class="flex flex-wrap items-center gap-2">
             <label class="flex items-center gap-1.5 text-xs font-bold text-slate-600 cursor-pointer"><input type="checkbox" id="lgn-show-pass" onchange="renderAkunSiswa()" class="rounded"> Tampilkan password</label>
+            <button onclick="unduhKartuLoginMurid()" class="px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition">🪪 Kartu Login (F4)</button>
             <button onclick="unduhPdfAkunSiswa()" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 transition">📄 PDF</button>
             <button onclick="unduhCsvAkunSiswa()" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition">⬇️ CSV</button>
             <button onclick="loadAkunSiswa()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">↻ Muat Ulang</button>
           </div>
         </div>
         <input id="lgn-cari" oninput="renderAkunSiswa()" type="text" placeholder="🔍 Cari nama atau username..." class="px-3 py-2 rounded-xl border border-slate-300 text-sm w-full sm:w-72" />
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <label for="lgn-alamat" class="font-bold text-slate-600">Alamat portal di kartu:</label>
+          <input id="lgn-alamat" type="text" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs w-full sm:w-80" placeholder="contoh: namaakun.github.io/portal-kelas/" />
+        </div>
         <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-96">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead><tr class="bg-slate-100 text-slate-700 uppercase border-b border-slate-200 text-xs">
@@ -1023,6 +1020,7 @@
             </table>
           </div>
         </div>
+      </div>
     </div>
 
     <div id="guru-module-backup" class="hidden space-y-6 no-print">
@@ -1885,7 +1883,6 @@
         { key: "murid", elId: "guru-module-murid", btnId: "main-mod-btn-murid", activeBg: "bg-emerald-700", activeBorder: "border-emerald-700", subActive: "text-emerald-100", subInactive: "text-slate-500" },
         { key: "absensi", elId: "guru-module-absensi", btnId: "main-mod-btn-absensi", activeBg: "bg-blue-900", activeBorder: "border-blue-900", subActive: "text-blue-200", subInactive: "text-slate-500" },
         { key: "infokelas", elId: "guru-module-infokelas", btnId: "main-mod-btn-infokelas", activeBg: "bg-amber-600", activeBorder: "border-amber-600", subActive: "text-amber-100", subInactive: "text-slate-500" },
-        { key: "login", elId: "guru-module-login", btnId: "main-mod-btn-login", activeBg: "bg-cyan-700", activeBorder: "border-cyan-700", subActive: "text-cyan-100", subInactive: "text-slate-500" },
         { key: "erapor", elId: "guru-module-erapor", btnId: "main-mod-btn-erapor", activeBg: "bg-teal-800", activeBorder: "border-teal-800", subActive: "text-teal-100", subInactive: "text-slate-500" },
         { key: "backup", elId: "guru-module-backup", btnId: "main-mod-btn-backup", activeBg: "bg-indigo-800", activeBorder: "border-indigo-800", subActive: "text-indigo-200", subInactive: "text-slate-500" }
       ];
@@ -1916,12 +1913,9 @@
         renderGuruInfoList();
       }
       if (modName === "murid") {
-        muatInfoMurid(false);
+        switchMuridTab(muridTabAktif);
       }
-      if (modName === "login") {
-        loadAkunSiswa();
-        muatHistoriLogin();
-      }
+
     }
 
     // =========================================================================
@@ -2477,14 +2471,18 @@
       return avatarKartunSvg(muridNilai(it, "JK"), px);
     }
 
+    let muridTabAktif = "info";
     function switchMuridTab(tab) {
-      const aktif = "flex-1 px-3 py-2 rounded-xl text-sm font-bold bg-emerald-700 text-white transition";
-      const mati = "flex-1 px-3 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition";
-      document.getElementById("murid-tab-info").classList.toggle("hidden", tab !== "info");
-      document.getElementById("murid-tab-diagnostik").classList.toggle("hidden", tab !== "diagnostik");
-      document.getElementById("murid-tab-btn-info").className = tab === "info" ? aktif : mati;
-      document.getElementById("murid-tab-btn-diagnostik").className = tab === "diagnostik" ? aktif : mati;
-      if (tab === "diagnostik") loadBerkenalanGuru(); else muatInfoMurid(false);
+      muridTabAktif = tab;
+      const aktif = "flex-1 min-w-[9rem] px-3 py-2 rounded-xl text-sm font-bold bg-emerald-700 text-white transition";
+      const mati = "flex-1 min-w-[9rem] px-3 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition";
+      ["info", "diagnostik", "login"].forEach(t => {
+        document.getElementById("murid-tab-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("murid-tab-btn-" + t).className = t === tab ? aktif : mati;
+      });
+      if (tab === "diagnostik") loadBerkenalanGuru();
+      else if (tab === "login") { setAlamatKartuDefault(); loadAkunSiswa(); muatHistoriLogin(); }
+      else muatInfoMurid(false);
     }
 
     async function muatInfoMurid(paksa) {
@@ -6753,6 +6751,85 @@ function replacePlaceholdersInDocument(doc, mapObj) {
       el.href = URL.createObjectURL(blob); el.download = "Akun_Login_Murid_Kelas5.csv";
       document.body.appendChild(el); el.click(); el.remove();
       setTimeout(() => URL.revokeObjectURL(el.href), 2000);
+    }
+
+    // =========================================================================
+    // KARTU LOGIN MURID (F4, 14 kartu per lembar: 2 kolom x 7 baris)
+    // =========================================================================
+    function alamatPortalDefault() {
+      try { const u = new URL(location.href); return u.host + u.pathname.replace(/[^\/]*$/, ""); } catch (e) { return ""; }
+    }
+    function setAlamatKartuDefault() {
+      const el = document.getElementById("lgn-alamat");
+      if (el && !el.value) el.value = alamatPortalDefault();
+    }
+
+    function gambarKartuLogin(doc, x, y, w, h, a, kelas, alamat) {
+      const lp = w * 0.5;                       // lebar panel kiri
+      const pusat = x + lp / 2;
+      // latar panel kiri + garis pemisah putus-putus
+      doc.setFillColor(239, 246, 255); doc.rect(x, y, lp, h, "F");
+      doc.setDrawColor(96, 165, 250); doc.setLineWidth(0.2); doc.setLineDashPattern([1, 1], 0);
+      doc.line(x + lp, y, x + lp, y + h);
+      // garis potong
+      doc.setDrawColor(40, 40, 40); doc.setLineWidth(0.25); doc.setLineDashPattern([1.2, 1.2], 0);
+      doc.rect(x, y, w, h, "S");
+      doc.setLineDashPattern([], 0);
+
+      // ---- panel kiri
+      doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.setTextColor(30, 58, 138);
+      doc.text("KARTU AKSES PORTAL", pusat, y + 10.5, { align: "center" });
+      doc.setFontSize(6.5); doc.setTextColor(37, 99, 235);
+      doc.text("KELAS " + kelas, pusat, y + 14.3, { align: "center" });
+      doc.setFontSize(7.6); doc.setTextColor(31, 41, 55);
+      const nama = doc.splitTextToSize(bknBersih(a.nama).toUpperCase(), lp - 9).slice(0, 3);
+      let yy = y + 19.6;
+      nama.forEach(t => { doc.text(t, pusat, yy, { align: "center" }); yy += 3.3; });
+      doc.setFont("helvetica", "normal"); doc.setFontSize(6.5); doc.setTextColor(107, 114, 128);
+      const nis = String(a.nis || "").trim();
+      doc.text(/^\d+$/.test(nis) ? "NIS: " + nis : "No. Absen: " + (a.no || "-"), pusat, yy + 0.8, { align: "center" });
+      doc.setFont("helvetica", "bolditalic"); doc.setFontSize(5.6); doc.setTextColor(185, 28, 28);
+      doc.text("RAHASIA! Jangan dibagikan kepada siapapun", pusat, y + h - 11, { align: "center" });
+      doc.text("(kecuali orang tua).", pusat, y + h - 8.4, { align: "center" });
+
+      // ---- panel kanan
+      const rx = x + lp + 3.6;
+      doc.setFont("helvetica", "normal"); doc.setFontSize(5.8); doc.setTextColor(107, 114, 128);
+      doc.text("Alamat Portal Kelas:", rx, y + 11);
+      doc.setFont("helvetica", "bold"); doc.setTextColor(29, 78, 216);
+      let fs = 6.6; doc.setFontSize(fs);
+      const maxW = w - lp - 6;
+      while (fs > 4.2 && doc.getTextWidth(alamat) > maxW) { fs -= 0.2; doc.setFontSize(fs); }
+      doc.text(alamat, rx, y + 14.4);
+      doc.setFont("courier", "bold"); doc.setFontSize(9.2); doc.setTextColor(17, 24, 39);
+      doc.text("Username : " + a.username, rx, y + 20.8);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(6); doc.setTextColor(107, 114, 128);
+      doc.text("Password :", rx, y + 25.6);
+      doc.setFont("courier", "bold"); doc.setFontSize(11.5); doc.setTextColor(185, 28, 28);
+      doc.text(String(a.password), rx, y + 31);
+      doc.setFont("helvetica", "italic"); doc.setFontSize(5.4); doc.setTextColor(107, 114, 128);
+      doc.text("*Ketik huruf KAPITAL semua", rx, y + 36.6);
+    }
+
+    function unduhKartuLoginMurid() {
+      if (!akunSiswaList.length) { showToastPortal("Belum ada akun murid. Klik Generate Akun Murid dulu."); return; }
+      if (!window.jspdf) { showToastPortal("Pustaka PDF belum termuat. Periksa internet lalu coba lagi."); return; }
+      try {
+        const { jsPDF } = window.jspdf;
+        const alamat = (document.getElementById("lgn-alamat").value || "").trim() || alamatPortalDefault();
+        const kelas = String((schoolConfig.KELAS || "5")).match(/^\s*(\d+)/) ? RegExp.$1 : "5";
+        const daftar = akunSiswaList.slice().sort((p, q) => String(p.nama).localeCompare(String(q.nama), "id"));
+        const W = 215, H = 330, ml = 8, mt = 6, kolom = 2, baris = 7;
+        const cw = (W - 2 * ml) / kolom, ch = (H - 2 * mt) / baris;
+        const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: [W, H] });
+        daftar.forEach((a, i) => {
+          if (i > 0 && i % (kolom * baris) === 0) doc.addPage([W, H], "portrait");
+          const k = i % (kolom * baris);
+          gambarKartuLogin(doc, ml + (k % kolom) * cw, mt + Math.floor(k / kolom) * ch, cw, ch, a, kelas, alamat);
+        });
+        doc.save("Kartu_Login_Murid_Kelas" + kelas + ".pdf");
+        showToastPortal("🪪 Kartu login (" + daftar.length + " murid) siap dicetak di kertas F4.");
+      } catch (e) { console.error(e); showToastPortal("Gagal membuat kartu login."); }
     }
 
     function unduhPdfAkunSiswa() {
