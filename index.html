@@ -1838,7 +1838,14 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
-      return await res.json();
+      const hasil = await res.json();
+      if (hasil && hasil.status === "error" && /Aksi tidak dikenali/i.test(String(hasil.message || ""))) {
+        hasil.message = String(hasil.message) + ". Kode.gs di Apps Script belum versi terbaru: tempel isi Kode.gs terbaru, lalu Deploy > Kelola deployment > Edit (ikon pensil) > Versi: Versi baru > Deploy.";
+      }
+      if (hasil && hasil.status === "error" && /^Akses ditolak/i.test(String(hasil.message || ""))) {
+        hasil.message = String(hasil.message) + " Coba klik Keluar lalu masuk lagi (sesi login lama atau kata sandi sudah berubah).";
+      }
+      return hasil;
     }
 
     function handleDemoApi(payload) {
@@ -1878,7 +1885,14 @@
       if (savedUser) {
         try {
           currentUser = JSON.parse(savedUser);
-          initAfterLogin(false);
+          if (currentUser && currentUser.role === "GURU" && !sessionStorage.getItem("portal_pass")) {
+            // sesi guru lama (dibuat sebelum pembaruan) tidak menyimpan sandi untuk verifikasi server
+            sessionStorage.removeItem("portal_user");
+            currentUser = null;
+            setTimeout(() => showToastPortal("Sesi login lama sudah berakhir setelah pembaruan aplikasi. Silakan masuk lagi."), 500);
+          } else {
+            initAfterLogin(false);
+          }
         } catch (e) {
           sessionStorage.removeItem("portal_user");
         }
@@ -3062,6 +3076,7 @@
       try {
         const res = await callApi({ action: "resetPassword", username: currentUser.username, oldPassword, newPassword });
         if (res.status === "success") {
+          if (currentUser && currentUser.role === "GURU") sessionStorage.setItem("portal_pass", newPassword);
           closeResetPasswordModal();
           showToastPortal("✅ " + res.message);
         } else {
