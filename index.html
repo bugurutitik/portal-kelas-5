@@ -324,7 +324,10 @@
       line-height: 1.45;
     }
 
-  </style>
+  .md-hasil{color:#1f2937;font-size:.9rem;line-height:1.6}.md-hasil h2,.md-hasil h3,.md-hasil h4,.md-hasil h5{font-weight:800;color:#4c1d95;margin:1.1em 0 .4em}.md-hasil h2{font-size:1.25rem;border-bottom:2px solid #ede9fe;padding-bottom:.2em}.md-hasil h3{font-size:1.05rem}.md-hasil h4,.md-hasil h5{font-size:.95rem}
+.md-hasil ul{list-style:disc;margin:.4em 0 .6em 1.4em}.md-hasil ol{list-style:decimal;margin:.4em 0 .6em 1.4em}.md-hasil p{margin:.4em 0}.md-hasil hr{margin:1em 0;border-color:#e5e7eb}
+.md-hasil table{width:100%;border-collapse:collapse;margin:.6em 0;font-size:.85rem}.md-hasil th,.md-hasil td{border:1px solid #cbd5e1;padding:.35em .55em;vertical-align:top;text-align:left}.md-hasil th{background:#f5f3ff;font-weight:700}
+</style>
 </head>
 <body class="bg-sky-50/70 text-slate-800 min-h-screen flex flex-col">
 
@@ -474,7 +477,7 @@
   <main id="view-guru" class="hidden flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-5">
 
     <!-- PEMILIH MODUL UTAMA GURU -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 no-print">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 no-print">
       <button onclick="switchGuruMainModule('murid')" id="main-mod-btn-murid"
         class="p-2.5 rounded-xl bg-white text-slate-800 shadow-xs border-2 border-slate-200 hover:border-emerald-600 flex items-center gap-2 text-left transition">
         <span class="text-lg bg-emerald-50 p-1.5 rounded-lg shrink-0">🧑‍🎓</span>
@@ -508,6 +511,15 @@
         <div>
           <p class="font-kids text-xs sm:text-sm font-bold leading-tight">e-Rapor Merdeka</p>
           <p class="text-[11px] text-slate-500 mt-0.5 leading-tight hidden sm:block">Upload Excel, pengaturan, leger & cetak PDF rapor</p>
+        </div>
+      </button>
+
+      <button onclick="switchGuruMainModule('modul')" id="main-mod-btn-modul"
+        class="p-2.5 rounded-xl bg-white text-slate-800 shadow-xs border-2 border-slate-200 hover:border-violet-600 flex items-center gap-2 text-left transition">
+        <span class="text-lg bg-violet-50 p-1.5 rounded-lg shrink-0">✨</span>
+        <div>
+          <p class="font-kids text-xs sm:text-sm font-bold leading-tight">Modul Ajar AI</p>
+          <p class="text-[11px] text-slate-500 mt-0.5 leading-tight hidden sm:block">Buat modul ajar otomatis dari TP</p>
         </div>
       </button>
 
@@ -1020,6 +1032,70 @@
             </table>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div id="guru-module-modul" class="hidden space-y-4 no-print">
+      <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-xs border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">✨ Modul Ajar AI</h2>
+            <p class="text-xs text-slate-500 mt-1">Isi Tujuan Pembelajaran (TP), lalu Gemini menyusun draf modul ajarnya. Hasil selalu perlu Bu Guru tinjau dan sesuaikan.</p>
+          </div>
+          <button onclick="tesGeminiGuru()" class="px-3 py-2 rounded-xl text-xs font-bold bg-violet-50 border border-violet-200 text-violet-800 hover:bg-violet-100 transition">🔌 Tes Koneksi Gemini</button>
+        </div>
+        <p id="mdl-status" class="hidden text-xs px-3 py-2 rounded-xl"></p>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Mata pelajaran *</label>
+            <select id="mdl-mapel" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"><option value="Pendidikan Agama Islam dan Budi Pekerti">Pendidikan Agama Islam dan Budi Pekerti</option><option value="Pendidikan Pancasila">Pendidikan Pancasila</option><option value="Bahasa Indonesia">Bahasa Indonesia</option><option value="Matematika">Matematika</option><option value="IPAS (Ilmu Pengetahuan Alam dan Sosial)">IPAS (Ilmu Pengetahuan Alam dan Sosial)</option><option value="Seni Rupa">Seni Rupa</option><option value="PJOK">PJOK</option><option value="Bahasa Inggris">Bahasa Inggris</option><option value="Koding dan Kecerdasan Artifisial (KKA)">Koding dan Kecerdasan Artifisial (KKA)</option><option value="Bahasa Jawa">Bahasa Jawa</option><option value="Dawet Ayu Banjarnegara">Dawet Ayu Banjarnegara</option><option value="__lain">Lainnya (tulis sendiri)...</option></select>
+            <input id="mdl-mapel-lain" type="text" class="hidden mt-2 w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" placeholder="Nama mata pelajaran"></div>
+          <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Topik / materi (opsional)</label>
+            <input id="mdl-topik" type="text" maxlength="200" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" placeholder="contoh: Penjumlahan pecahan"></div>
+        </div>
+        <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Tujuan Pembelajaran (TP) *</label>
+          <textarea id="mdl-tp" rows="4" maxlength="3000" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" placeholder="Tulis satu atau beberapa TP, satu per baris. Contoh: Murid mampu menyelesaikan masalah penjumlahan pecahan berpenyebut berbeda."></textarea></div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Jumlah pertemuan</label><input id="mdl-pertemuan" type="number" min="1" max="10" value="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+          <div><label class="block text-[11px] font-bold text-slate-600 mb-1">JP per pertemuan</label><input id="mdl-jp" type="number" min="1" max="8" value="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+          <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Model pembelajaran</label>
+            <select id="mdl-model" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"><option value="otomatis">Otomatis (dipilihkan AI)</option><option>Problem Based Learning</option><option>Project Based Learning</option><option>Discovery Learning</option><option>Inkuiri</option><option>Pembelajaran Kooperatif</option></select></div>
+          <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Format modul</label>
+            <select id="mdl-format" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"><option value="mendalam">Pembelajaran Mendalam (terbaru)</option><option value="klasik">Modul Ajar Kurikulum Merdeka (klasik)</option></select></div>
+        </div>
+        <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Catatan tambahan (opsional)</label>
+          <input id="mdl-catatan" type="text" maxlength="600" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" placeholder="contoh: sekolah belum punya proyektor, banyak murid belum lancar membaca"></div>
+        <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="mdl-diagnostik" checked class="mt-0.5 rounded">
+          <span>Sesuaikan dengan <b>Diagnostik Awal</b> kelas (hanya ringkasan jumlah, misalnya cara belajar yang diminati. Nama dan nomor HP murid tidak dikirim ke AI).</span></label>
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="buatModulAjarGuru()" id="mdl-btn-buat" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-violet-700 text-white hover:bg-violet-800 transition">✨ Buat Modul Ajar</button>
+          <span id="mdl-loading" class="hidden text-xs text-violet-700 font-bold">Sedang menyusun modul, biasanya 20-60 detik...</span>
+        </div>
+      </div>
+
+      <div id="mdl-hasil-card" class="hidden bg-white p-5 sm:p-6 rounded-2xl shadow-xs border border-slate-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-slate-900 text-base">📄 Hasil Modul Ajar</h3>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="toggleEditModul()" id="mdl-btn-edit" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">✏️ Edit Teks</button>
+            <button onclick="simpanModulGuru()" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition">💾 Simpan</button>
+            <button onclick="unduhModulWord()" class="px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 transition">📝 Word</button>
+            <button onclick="cetakModulPdf()" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 transition">🖨️ Cetak / PDF</button>
+          </div>
+        </div>
+        <p id="mdl-peringatan" class="hidden text-xs px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800"></p>
+        <textarea id="mdl-isi" rows="16" oninput="renderPratinjauModul()" class="hidden w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono"></textarea>
+        <div id="mdl-pratinjau" class="md-hasil border border-slate-200 rounded-xl p-4 sm:p-6 max-h-[70vh] overflow-y-auto bg-white"></div>
+      </div>
+
+      <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-xs border border-slate-200 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-bold text-slate-900 text-base">🗂️ Modul Tersimpan</h3>
+          <button onclick="muatDaftarModul()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">↻ Muat Ulang</button>
+        </div>
+        <div class="overflow-x-auto"><table class="w-full text-xs sm:text-sm">
+          <thead><tr class="bg-slate-100 text-slate-700 text-left"><th class="p-2.5 rounded-l-xl">Judul</th><th class="p-2.5">Mapel</th><th class="p-2.5">Disimpan</th><th class="p-2.5 rounded-r-xl">Aksi</th></tr></thead>
+          <tbody id="mdl-daftar"><tr><td colspan="4" class="p-4 text-center text-slate-400">Belum dimuat.</td></tr></tbody>
+        </table></div>
       </div>
     </div>
 
@@ -1880,6 +1956,7 @@
     // SWITCH MODUL UTAMA GURU (PRESENSI, INFO KELAS, E-RAPOR, BACKUP)
     function switchGuruMainModule(modName) {
       const modules = [
+        { key: "modul", elId: "guru-module-modul", btnId: "main-mod-btn-modul", activeBg: "bg-violet-700", activeBorder: "border-violet-700", subActive: "text-violet-100", subInactive: "text-slate-500" },
         { key: "murid", elId: "guru-module-murid", btnId: "main-mod-btn-murid", activeBg: "bg-emerald-700", activeBorder: "border-emerald-700", subActive: "text-emerald-100", subInactive: "text-slate-500" },
         { key: "absensi", elId: "guru-module-absensi", btnId: "main-mod-btn-absensi", activeBg: "bg-blue-900", activeBorder: "border-blue-900", subActive: "text-blue-200", subInactive: "text-slate-500" },
         { key: "infokelas", elId: "guru-module-infokelas", btnId: "main-mod-btn-infokelas", activeBg: "bg-amber-600", activeBorder: "border-amber-600", subActive: "text-amber-100", subInactive: "text-slate-500" },
@@ -1899,9 +1976,9 @@
           if (subP) { subP.classList.remove(m.subInactive); subP.classList.add(m.subActive); }
         } else {
           sec.classList.add("hidden");
-          btn.classList.remove("bg-blue-900", "bg-amber-600", "bg-teal-800", "bg-indigo-800", "bg-rose-600", "bg-cyan-700", "bg-emerald-700", "text-white", "border-blue-900", "border-amber-600", "border-teal-800", "border-indigo-800", "border-rose-600", "border-cyan-700", "border-emerald-700", "shadow-md");
+          btn.classList.remove("bg-blue-900", "bg-amber-600", "bg-teal-800", "bg-indigo-800", "bg-rose-600", "bg-cyan-700", "bg-emerald-700", "bg-violet-700", "text-white", "border-blue-900", "border-amber-600", "border-teal-800", "border-indigo-800", "border-rose-600", "border-cyan-700", "border-emerald-700", "border-violet-700", "shadow-md");
           btn.classList.add("bg-white", "text-slate-800", "border-slate-200");
-          if (subP) { subP.classList.remove("text-blue-200", "text-amber-100", "text-teal-100", "text-indigo-200", "text-rose-100", "text-cyan-100", "text-emerald-100"); subP.classList.add(m.subInactive); }
+          if (subP) { subP.classList.remove("text-blue-200", "text-amber-100", "text-teal-100", "text-indigo-200", "text-rose-100", "text-cyan-100", "text-emerald-100", "text-violet-100"); subP.classList.add(m.subInactive); }
         }
       });
 
@@ -1914,6 +1991,9 @@
       }
       if (modName === "murid") {
         switchMuridTab(muridTabAktif);
+      }
+      if (modName === "modul") {
+        initModulAjar();
       }
 
     }
@@ -2735,6 +2815,189 @@
       let it = muridData.items.find(x => muridNorm(muridNilai(x, "Nama")) === k);
       if (!it && k) it = muridData.items.find(x => { const n = muridNorm(muridNilai(x, "Nama")); return n && (n.indexOf(k) !== -1 || k.indexOf(n) !== -1); });
       return Object.assign({}, d, { _jk: it ? muridNilai(it, "JK") : "", _foto: it ? muridFotoUrl(it) : "" });
+    }
+
+    // =========================================================================
+    // LOGIKA GURU: MODUL AJAR AI (Gemini lewat Apps Script)
+    // =========================================================================
+    let modulSaatIni = { id: "", mapel: "", tp: "", alokasi: "", kelas: "V" };
+    let modulSiap = false;
+
+    function initModulAjar() {
+      if (!modulSiap) {
+        modulSiap = true;
+        document.getElementById("mdl-mapel").addEventListener("change", e => {
+          document.getElementById("mdl-mapel-lain").classList.toggle("hidden", e.target.value !== "__lain");
+        });
+      }
+      muatDaftarModul();
+    }
+
+    function modulStatus(teks, jenis) {
+      const el = document.getElementById("mdl-status");
+      if (!teks) { el.classList.add("hidden"); return; }
+      el.textContent = teks;
+      el.className = "text-xs px-3 py-2 rounded-xl border " + (jenis === "ok" ? "bg-emerald-50 border-emerald-200 text-emerald-800" : (jenis === "err" ? "bg-rose-50 border-rose-200 text-rose-700" : "bg-slate-50 border-slate-200 text-slate-600"));
+    }
+
+    async function tesGeminiGuru() {
+      modulStatus("Menghubungi Gemini...", "info");
+      try {
+        const res = await callApi({ action: "cekGemini", ...kredGuru() });
+        modulStatus((res && res.message) || "Tidak ada jawaban dari server.", res && res.status === "success" && res.tersedia ? "ok" : "err");
+      } catch (e) { modulStatus("Gagal terhubung ke server.", "err"); }
+    }
+
+    function mapelModul() {
+      const s = document.getElementById("mdl-mapel").value;
+      return s === "__lain" ? document.getElementById("mdl-mapel-lain").value.trim() : s;
+    }
+    function judulModul(md) {
+      const m = String(md || "").match(/^\s*#\s+(.+)$/m);
+      return (m ? m[1] : "Modul Ajar " + mapelModul()).replace(/[*_`]/g, "").trim().slice(0, 150);
+    }
+
+    async function buatModulAjarGuru() {
+      const mapel = mapelModul();
+      const tp = document.getElementById("mdl-tp").value.trim();
+      if (!mapel) { showToastPortal("Pilih atau tulis mata pelajaran dulu."); return; }
+      if (tp.length < 10) { showToastPortal("Tulis Tujuan Pembelajaran (TP) dulu."); return; }
+      const pertemuan = parseInt(document.getElementById("mdl-pertemuan").value, 10) || 1;
+      const jp = parseInt(document.getElementById("mdl-jp").value, 10) || 2;
+      const kelas = (String(schoolConfig.KELAS || "V").match(/^\s*([IVX\d]+)/) || [0, "V"])[1];
+      const btn = document.getElementById("mdl-btn-buat"), load = document.getElementById("mdl-loading");
+      btn.disabled = true; btn.classList.add("opacity-60"); load.classList.remove("hidden");
+      try {
+        const res = await callApi({ action: "buatModulAjar", ...kredGuru(), data: {
+          mapel, tp, kelas, pertemuan, jp, topik: document.getElementById("mdl-topik").value.trim(),
+          model: document.getElementById("mdl-model").value, format: document.getElementById("mdl-format").value,
+          catatan: document.getElementById("mdl-catatan").value.trim(), pakaiDiagnostik: document.getElementById("mdl-diagnostik").checked } });
+        if (res && res.status === "success") {
+          modulSaatIni = { id: "", mapel: mapel, tp: tp, alokasi: pertemuan + " x " + jp + " JP", kelas: kelas };
+          document.getElementById("mdl-isi").value = res.text;
+          document.getElementById("mdl-hasil-card").classList.remove("hidden");
+          const w = document.getElementById("mdl-peringatan");
+          const pesan = [];
+          if (res.terpotong) pesan.push("Jawaban AI terpotong karena terlalu panjang. Kurangi jumlah pertemuan atau buat per bagian.");
+          pesan.push("Ini draf dari AI. Periksa kesesuaian dengan CP/TP, asesmen, dan kondisi kelas sebelum dipakai.");
+          w.textContent = pesan.join(" "); w.classList.remove("hidden");
+          renderPratinjauModul();
+          document.getElementById("mdl-hasil-card").scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          modulStatus((res && res.message) || "Gagal membuat modul ajar.", "err");
+          showToastPortal((res && res.message) || "Gagal membuat modul ajar.");
+        }
+      } catch (e) { modulStatus("Gagal terhubung ke server. Coba lagi.", "err"); }
+      finally { btn.disabled = false; btn.classList.remove("opacity-60"); load.classList.add("hidden"); }
+    }
+
+    function mdKeHtml(md) {
+      const inline = t => bknEsc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*(?!\s)([^*]+?)\*(?!\*)/g, "$1<em>$2</em>");
+      const baris = String(md || "").replace(/\r/g, "").split("\n");
+      const out = []; let i = 0, daftar = null;
+      const tutup = () => { if (daftar) { out.push("</" + daftar + ">"); daftar = null; } };
+      const adaTabel = s => /^\s*\|.*\|\s*$/.test(s);
+      const sel = s => s.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      while (i < baris.length) {
+        const l = baris[i];
+        if (adaTabel(l) && i + 1 < baris.length && /^\s*\|[\s:\-|]+\|\s*$/.test(baris[i + 1])) {
+          tutup();
+          const kepala = sel(l); i += 2; const isi = [];
+          while (i < baris.length && adaTabel(baris[i])) { isi.push(sel(baris[i])); i++; }
+          const sel2 = c => inline(c).replace(/&lt;br\s*\/?&gt;/gi, "<br>");
+          out.push("<table><thead><tr>" + kepala.map(c => "<th>" + sel2(c) + "</th>").join("") + "</tr></thead><tbody>" +
+            isi.map(r => "<tr>" + r.map(c => "<td>" + sel2(c) + "</td>").join("") + "</tr>").join("") + "</tbody></table>");
+          continue;
+        }
+        const jd = l.match(/^(#{1,4})\s+(.*)$/);
+        if (jd) { tutup(); const n = Math.min(jd[1].length + 1, 5); out.push("<h" + n + ">" + inline(jd[2]) + "</h" + n + ">"); i++; continue; }
+        const ul = l.match(/^\s*[-*•]\s+(.*)$/), ol = l.match(/^\s*\d+[.)]\s+(.*)$/);
+        if (ul) { if (daftar !== "ul") { tutup(); out.push("<ul>"); daftar = "ul"; } out.push("<li>" + inline(ul[1]) + "</li>"); i++; continue; }
+        if (ol) { if (daftar !== "ol") { tutup(); out.push("<ol>"); daftar = "ol"; } out.push("<li>" + inline(ol[1]) + "</li>"); i++; continue; }
+        if (/^\s*(---+|\*\*\*+)\s*$/.test(l)) { tutup(); out.push("<hr>"); i++; continue; }
+        if (!l.trim()) { tutup(); i++; continue; }
+        tutup(); out.push("<p>" + inline(l) + "</p>"); i++;
+      }
+      tutup();
+      return out.join("\n");
+    }
+
+    function renderPratinjauModul() {
+      document.getElementById("mdl-pratinjau").innerHTML = mdKeHtml(document.getElementById("mdl-isi").value);
+    }
+    function toggleEditModul() {
+      const ta = document.getElementById("mdl-isi");
+      ta.classList.toggle("hidden");
+      document.getElementById("mdl-btn-edit").textContent = ta.classList.contains("hidden") ? "✏️ Edit Teks" : "👁️ Tutup Editor";
+    }
+
+    async function simpanModulGuru() {
+      const isi = document.getElementById("mdl-isi").value;
+      if (!isi.trim()) { showToastPortal("Belum ada modul untuk disimpan."); return; }
+      try {
+        const res = await callApi({ action: "simpanModulAjar", ...kredGuru(), data: {
+          id: modulSaatIni.id, judul: judulModul(isi), mapel: modulSaatIni.mapel, kelas: modulSaatIni.kelas, tp: modulSaatIni.tp, alokasi: modulSaatIni.alokasi, isi: isi } });
+        if (res && res.status === "success") { modulSaatIni.id = res.id; showToastPortal("💾 Modul ajar disimpan."); muatDaftarModul(); }
+        else showToastPortal((res && res.message) || "Gagal menyimpan modul.");
+      } catch (e) { showToastPortal("Gagal terhubung ke server."); }
+    }
+
+    async function muatDaftarModul() {
+      const tb = document.getElementById("mdl-daftar");
+      try {
+        const res = await callApi({ action: "listModulAjar", ...kredGuru() });
+        if (!res || res.status !== "success") { tb.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-rose-600">' + bknEsc((res && res.message) || "Gagal memuat daftar modul.") + '</td></tr>'; return; }
+        if (!res.items.length) { tb.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-slate-400">Belum ada modul tersimpan.</td></tr>'; return; }
+        tb.innerHTML = res.items.map(m =>
+          '<tr class="border-b border-slate-100 hover:bg-violet-50/40"><td class="p-2.5 font-bold text-slate-900">' + bknEsc(m.judul) + '</td><td class="p-2.5">' + bknEsc(m.mapel) + '</td><td class="p-2.5 text-slate-500 whitespace-nowrap">' + bknEsc(m.waktu) + '</td>' +
+          '<td class="p-2.5 whitespace-nowrap space-x-1"><button data-id="' + bknEsc(m.id) + '" onclick="bukaModulTersimpan(this.dataset.id)" class="px-2.5 py-1.5 rounded-lg bg-violet-100 text-violet-800 font-bold text-xs hover:bg-violet-200">Buka</button>' +
+          '<button data-id="' + bknEsc(m.id) + '" onclick="hapusModulTersimpan(this.dataset.id)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs hover:bg-red-100 hover:text-red-700">Hapus</button></td></tr>').join("");
+      } catch (e) { tb.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-rose-600">Gagal terhubung ke server.</td></tr>'; }
+    }
+
+    async function bukaModulTersimpan(id) {
+      try {
+        const res = await callApi({ action: "getModulAjar", ...kredGuru(), id: id });
+        if (res && res.status === "success") {
+          const m = res.item;
+          modulSaatIni = { id: m.id, mapel: m.mapel, tp: m.tp, alokasi: m.alokasi, kelas: m.kelas || "V" };
+          document.getElementById("mdl-isi").value = m.isi;
+          document.getElementById("mdl-hasil-card").classList.remove("hidden");
+          document.getElementById("mdl-peringatan").classList.add("hidden");
+          renderPratinjauModul();
+          document.getElementById("mdl-hasil-card").scrollIntoView({ behavior: "smooth", block: "start" });
+        } else showToastPortal((res && res.message) || "Modul tidak ditemukan.");
+      } catch (e) { showToastPortal("Gagal terhubung ke server."); }
+    }
+
+    async function hapusModulTersimpan(id) {
+      if (!confirm("Hapus modul ajar ini dari daftar tersimpan? Tindakan ini tidak bisa dikembalikan.")) return;
+      try {
+        const res = await callApi({ action: "hapusModulAjar", ...kredGuru(), id: id });
+        showToastPortal(res && res.status === "success" ? "🗑️ Modul dihapus." : ((res && res.message) || "Gagal menghapus."));
+        if (modulSaatIni.id === id) modulSaatIni.id = "";
+        muatDaftarModul();
+      } catch (e) { showToastPortal("Gagal terhubung ke server."); }
+    }
+
+    function modulHtmlDokumen() {
+      const isi = document.getElementById("mdl-isi").value;
+      const css = 'body{font-family:"Times New Roman",serif;font-size:12pt;line-height:1.4}h2{font-size:16pt;text-align:center}h3{font-size:13pt;margin-top:14pt}h4,h5{font-size:12pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:4px;vertical-align:top;text-align:left}th{background:#e5e7eb}';
+      return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>' + bknEsc(judulModul(isi)) + '</title><style>' + css + '</style></head><body>' + mdKeHtml(isi) + '</body></html>';
+    }
+    function unduhModulWord() {
+      if (!document.getElementById("mdl-isi").value.trim()) { showToastPortal("Belum ada modul."); return; }
+      const nama = "Modul_Ajar_" + (modulSaatIni.mapel || "Murid").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "") + ".doc";
+      const blob = new Blob(["\uFEFF", modulHtmlDokumen()], { type: "application/msword" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nama;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+    function cetakModulPdf() {
+      if (!document.getElementById("mdl-isi").value.trim()) { showToastPortal("Belum ada modul."); return; }
+      const w = window.open("", "_blank");
+      if (!w) { showToastPortal("Pop-up diblokir. Izinkan pop-up untuk situs ini, lalu coba lagi."); return; }
+      w.document.write(modulHtmlDokumen() + "<scr" + "ipt>window.onload=function(){setTimeout(function(){window.print()},300)}</scr" + "ipt>");
+      w.document.close();
     }
 
     function setLiburData(list) {
@@ -3726,6 +3989,18 @@ function doPost(e) {
       return jsonResponse(backupFolderInduk());
     } else if (action === 'submitBerkenalan') {
       return jsonResponse(submitBerkenalan(payload.record));
+    } else if (action === 'cekGemini') {
+      return jsonResponse(cekGemini(payload.username, payload.password));
+    } else if (action === 'buatModulAjar') {
+      return jsonResponse(buatModulAjar(payload.username, payload.password, payload.data));
+    } else if (action === 'simpanModulAjar') {
+      return jsonResponse(simpanModulAjar(payload.username, payload.password, payload.data));
+    } else if (action === 'listModulAjar') {
+      return jsonResponse(listModulAjar(payload.username, payload.password));
+    } else if (action === 'getModulAjar') {
+      return jsonResponse(getModulAjar(payload.username, payload.password, payload.id));
+    } else if (action === 'hapusModulAjar') {
+      return jsonResponse(hapusModulAjar(payload.username, payload.password, payload.id));
     } else if (action === 'getInfoMurid') {
       return jsonResponse(getInfoMurid(payload.username, payload.password));
     } else if (action === 'getFotoMurid') {
@@ -4342,6 +4617,287 @@ function hapusMurid(username, password, data) {
     }
     simpanFotoMurid(ss, nama, '');
     return { status: 'success', message: 'Murid ' + nama + ' dihapus dari daftar murid, akun login, dan foto.' };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// ============================================================================
+// MODUL AJAR OTOMATIS (Gemini API)
+// Kunci API disimpan di Script Properties (Setelan Proyek > Properti skrip):
+//   GEMINI_API_KEY        (wajib)  kunci API Gemini. JANGAN ditulis di kode ini.
+//   GEMINI_MODEL          (opsional) default: gemini-2.5-flash
+//   GEMINI_BATAS_HARIAN   (opsional) batas pembuatan modul per hari, default 30
+// ============================================================================
+const SHEET_MODUL_AJAR = 'Modul_Ajar';
+const MODEL_GEMINI_DEFAULT = 'gemini-2.5-flash';
+
+function gemKey() { return String(PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY') || '').trim(); }
+function gemModel() { return String(PropertiesService.getScriptProperties().getProperty('GEMINI_MODEL') || MODEL_GEMINI_DEFAULT).trim(); }
+
+// Jalankan fungsi ini sekali dari editor Apps Script untuk menyetujui izin & mengecek pengaturan
+function cekPengaturanGemini() {
+  const ada = !!gemKey();
+  Logger.log('Kunci Gemini terpasang: ' + ada + ' | Model: ' + gemModel());
+  if (ada) {
+    const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=5', { headers: { 'x-goog-api-key': gemKey() }, muteHttpExceptions: true });
+    Logger.log('Kode respons uji: ' + r.getResponseCode());
+  }
+}
+
+function bersihkanPesanGemini(pesan) {
+  let t = String(pesan || '');
+  const k = gemKey();
+  if (k) t = t.split(k).join('***');
+  return t.slice(0, 400);
+}
+
+function cekGemini(username, password) {
+  if (!verifikasiGuru(username, password)) return { status: 'error', message: 'Akses ditolak. Hanya guru yang dapat memakai fitur ini.' };
+  if (!gemKey()) return { status: 'error', kunciAda: false, message: 'Kunci API Gemini belum dipasang. Buka Apps Script > Setelan Proyek > Properti skrip, lalu tambah GEMINI_API_KEY.' };
+  try {
+    const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100', { headers: { 'x-goog-api-key': gemKey() }, muteHttpExceptions: true });
+    const kode = r.getResponseCode();
+    if (kode !== 200) {
+      let m = 'Gemini menolak kunci/permintaan (kode ' + kode + ').';
+      try { const e = JSON.parse(r.getContentText()); if (e.error && e.error.message) m += ' ' + e.error.message; } catch (x) {}
+      return { status: 'error', kunciAda: true, message: bersihkanPesanGemini(m) };
+    }
+    const j = JSON.parse(r.getContentText());
+    const daftar = (j.models || []).filter(m => (m.supportedGenerationMethods || []).indexOf('generateContent') !== -1).map(m => String(m.name).replace(/^models\\//, ''));
+    const model = gemModel();
+    const tersedia = daftar.indexOf(model) !== -1;
+    return { status: 'success', kunciAda: true, model: model, tersedia: tersedia,
+      contoh: daftar.filter(n => /flash|pro/.test(n) && !/preview|exp|tts|image|live|embedding/.test(n)).slice(0, 8),
+      message: tersedia ? ('Terhubung. Model ' + model + ' siap dipakai.') : ('Terhubung, tetapi model "' + model + '" tidak ditemukan. Atur GEMINI_MODEL di Properti skrip.') };
+  } catch (err) {
+    return { status: 'error', kunciAda: true, message: bersihkanPesanGemini('Gagal menghubungi Gemini: ' + err.message) };
+  }
+}
+
+function panggilGemini(prompt) {
+  const key = gemKey();
+  if (!key) return { ok: false, message: 'Kunci API Gemini belum dipasang. Buka Apps Script > Setelan Proyek > Properti skrip, lalu tambah GEMINI_API_KEY.' };
+  const model = gemModel();
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
+  const opsi = (denganThinking) => {
+    const gc = { temperature: 0.7, maxOutputTokens: 7000 };
+    if (denganThinking) gc.thinkingConfig = { thinkingBudget: 0 };
+    return { method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': key }, muteHttpExceptions: true,
+      payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: gc }) };
+  };
+  try {
+    let resp = UrlFetchApp.fetch(url, opsi(true));
+    let kode = resp.getResponseCode();
+    let teks = resp.getContentText();
+    if (kode === 400 && /thinking/i.test(teks)) { resp = UrlFetchApp.fetch(url, opsi(false)); kode = resp.getResponseCode(); teks = resp.getContentText(); }
+    if (kode !== 200) {
+      let pesan = 'Gemini menolak permintaan (kode ' + kode + ').';
+      try { const e = JSON.parse(teks); if (e.error && e.error.message) pesan += ' ' + e.error.message; } catch (x) {}
+      if (kode === 429) pesan = 'Kuota Gemini habis atau terlalu sering dipakai. Tunggu sebentar lalu coba lagi.';
+      else if (kode === 404) pesan += ' Atur GEMINI_MODEL di Properti skrip (tombol Tes Koneksi menampilkan model yang tersedia).';
+      else if (kode === 400 || kode === 401 || kode === 403) pesan += ' Periksa kunci API di Properti skrip.';
+      return { ok: false, message: bersihkanPesanGemini(pesan) };
+    }
+    const j = JSON.parse(teks);
+    const cand = j.candidates && j.candidates[0];
+    if (!cand || !cand.content || !cand.content.parts) {
+      const blok = j.promptFeedback && j.promptFeedback.blockReason;
+      return { ok: false, message: blok ? ('Permintaan diblokir oleh Gemini (' + blok + '). Ubah isian TP lalu coba lagi.') : 'Gemini tidak mengembalikan jawaban. Coba lagi.' };
+    }
+    const out = cand.content.parts.map(p => p.text || '').join('').trim();
+    if (!out) return { ok: false, message: 'Jawaban Gemini kosong. Coba lagi.' };
+    return { ok: true, text: out, terpotong: cand.finishReason === 'MAX_TOKENS', model: model };
+  } catch (err) {
+    return { ok: false, message: bersihkanPesanGemini('Gagal menghubungi Gemini: ' + err.message) };
+  }
+}
+
+function cekBatasHarianGemini() {
+  const sp = PropertiesService.getScriptProperties();
+  const hari = Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyyMMdd');
+  const k = 'GEM_HARI_' + hari;
+  const n = parseInt(sp.getProperty(k) || '0', 10);
+  const batas = parseInt(sp.getProperty('GEMINI_BATAS_HARIAN') || '30', 10);
+  if (n >= batas) return false;
+  sp.setProperty(k, String(n + 1));
+  return true;
+}
+
+// Ringkasan agregat Diagnostik Awal (tanpa nama murid, tanpa nomor HP)
+function ringkasanDiagnostikUntukModul() {
+  const sh = getDbSpreadsheet().getSheetByName(SHEET_BERKENALAN);
+  if (!sh || sh.getLastRow() < 2) return '';
+  const vals = sh.getRange(2, 1, sh.getLastRow() - 1, KOLOM_BERKENALAN.length).getDisplayValues();
+  const idx = {};
+  KOLOM_BERKENALAN.forEach((k, i) => { idx[k[0]] = i; });
+  const hitung = (kunci, pisah) => {
+    const c = {};
+    vals.forEach(r => {
+      const v = String(r[idx[kunci]] || '').trim();
+      if (!v) return;
+      (pisah ? v.split(/,\\s*/) : [v]).forEach(x => { x = x.trim().replace(/\\.$/, ''); if (x) c[x] = (c[x] || 0) + 1; });
+    });
+    return Object.keys(c).map(k => [k, c[k]]).sort((a, b) => b[1] - a[1]).slice(0, 5).map(a => a[0] + ' (' + a[1] + ' murid)').join('; ');
+  };
+  let n = 0;
+  vals.forEach(r => { if (String(r[idx.nama_lengkap] || '').trim()) n++; });
+  if (!n) return '';
+  const baris = ['Jumlah murid yang sudah mengisi Diagnostik Awal: ' + n];
+  const p1 = hitung('preferensi_proses_belajar', true); if (p1) baris.push('Cara belajar yang paling diminati: ' + p1);
+  const p2 = hitung('mata_pelajaran_paling_disukai', true); if (p2) baris.push('Mapel paling disukai: ' + p2);
+  const p3 = hitung('mata_pelajaran_paling_tidak_disukai', true); if (p3) baris.push('Mapel paling kurang disukai: ' + p3);
+  const p4 = hitung('akses_hp', false); if (p4) baris.push('Akses HP/perangkat: ' + p4);
+  const p5 = hitung('apa_yang_membuatmu_semangat_belajar', false); if (p5) baris.push('Hal yang membuat semangat belajar (contoh jawaban): ' + p5);
+  return baris.join('\\n');
+}
+
+function teksAman(v, maks) {
+  return String(v === null || v === undefined ? '' : v).replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F]/g, '').trim().slice(0, maks);
+}
+
+function susunPromptModulAjar(d, diagnostik) {
+  const fmt = d.format === 'klasik' ? 'klasik' : 'mendalam';
+  const total = d.pertemuan * d.jp;
+  const komponen = fmt === 'klasik'
+    ? ['A. Informasi Umum (identitas modul, kompetensi awal, profil pelajar Pancasila, sarana prasarana, target peserta didik, model pembelajaran)',
+       'B. Komponen Inti (tujuan pembelajaran, pemahaman bermakna, pertanyaan pemantik, persiapan pembelajaran, kegiatan pembelajaran per pertemuan: pendahuluan, inti, penutup, asesmen diagnostik/formatif/sumatif beserta rubrik, pengayaan dan remedial, refleksi guru dan murid)',
+       'C. Lampiran (LKPD, bahan bacaan guru dan murid, glosarium, daftar pustaka)']
+    : ['A. Identitas Modul (satuan pendidikan, mapel, fase/kelas, alokasi waktu, penyusun)',
+       'B. Kompetensi Awal dan Karakteristik Murid',
+       'C. Dimensi Profil Lulusan yang dikembangkan (pilih yang relevan dari: keimanan dan ketakwaan, kewargaan, penalaran kritis, kreativitas, kolaborasi, kemandirian, kesehatan, komunikasi)',
+       'D. Sarana dan Prasarana, Lingkungan Belajar, serta Pemanfaatan Digital',
+       'E. Tujuan Pembelajaran, Pemahaman Bermakna, dan Pertanyaan Pemantik',
+       'F. Pendekatan Pembelajaran Mendalam (berkesadaran, bermakna, menggembirakan) dan model/metode yang dipakai',
+       'G. Pengalaman Belajar per pertemuan dengan tahapan memahami, mengaplikasi, dan merefleksi (lengkap dengan alokasi menit)',
+       'H. Asesmen: awal (diagnostik), proses (formatif), dan akhir (sumatif) beserta rubrik penilaian berbentuk tabel',
+       'I. Diferensiasi (konten, proses, produk) serta pengayaan dan remedial',
+       'J. Refleksi guru dan murid',
+       'K. Lampiran: LKPD, bahan bacaan, glosarium, daftar pustaka umum'];
+  const baris = [
+    'Kamu adalah pakar perancang pembelajaran Sekolah Dasar di Indonesia. Susun MODUL AJAR yang siap dipakai guru, dalam bahasa Indonesia yang baku namun mudah dipahami.',
+    '',
+    'DATA PEMBELAJARAN',
+    '- Satuan pendidikan: SD Negeri 1 Petuguran',
+    '- Kelas/Fase: ' + d.kelas + ' (Fase C)',
+    '- Mata pelajaran: ' + d.mapel,
+    d.topik ? '- Topik/materi: ' + d.topik : '',
+    '- Alokasi waktu: ' + d.pertemuan + ' pertemuan x ' + d.jp + ' JP = ' + total + ' JP (1 JP = 35 menit)',
+    d.model && d.model !== 'otomatis' ? '- Model pembelajaran yang diinginkan: ' + d.model : '- Model pembelajaran: pilihkan yang paling sesuai dengan TP',
+    '',
+    'TUJUAN PEMBELAJARAN (TP) DARI GURU:',
+    d.tp,
+    ''
+  ];
+  if (d.catatan) { baris.push('CATATAN TAMBAHAN DARI GURU:', d.catatan, ''); }
+  if (diagnostik) { baris.push('HASIL DIAGNOSTIK AWAL KELAS (ringkasan agregat, tanpa nama):', diagnostik, 'Gunakan data ini untuk bagian karakteristik murid, pemilihan metode, dan diferensiasi. Jangan menyebut nama murid.', ''); }
+  baris.push(
+    'KOMPONEN YANG HARUS ADA (gunakan judul bagian ini secara berurutan):',
+    komponen.join('\\n'),
+    '',
+    'ATURAN:',
+    '- Keluaran HANYA berupa teks Markdown: judul dengan # dan ##, daftar dengan tanda -, dan tabel dengan format | kolom |. Jangan memakai blok kode dan jangan menulis kalimat pembuka atau penutup di luar modul.',
+    '- Mulai dengan satu baris judul: "# Modul Ajar ' + d.mapel + ' - <judul singkat sesuai TP>".',
+    '- Kegiatan pembelajaran harus konkret dan dapat dilakukan di kelas SD (langkah-langkah guru dan murid, alokasi menit per kegiatan, total waktu sesuai ' + d.jp + ' JP per pertemuan).',
+    '- Setiap TP harus terhubung dengan kegiatan dan asesmen. Sertakan rubrik penilaian dalam tabel.',
+    '- Jangan mengarang nama buku, tautan (URL), atau tokoh tertentu. Untuk daftar pustaka cukup tulis sumber umum (misalnya buku teks mata pelajaran dari Kemendikdasmen dan lingkungan sekitar murid).',
+    '- Gunakan konteks lingkungan sekitar (desa/kecamatan di Jawa Tengah) hanya bila relevan dengan TP.',
+    '- Bila TP tidak jelas, buat asumsi yang wajar dan tulis asumsi itu singkat di bagian awal.'
+  );
+  return baris.filter(x => x !== null).join('\\n');
+}
+
+function buatModulAjar(username, password, d) {
+  if (!verifikasiGuru(username, password)) return { status: 'error', message: 'Akses ditolak. Hanya guru yang dapat membuat modul ajar.' };
+  if (!d || typeof d !== 'object') return { status: 'error', message: 'Data tidak valid.' };
+  const data = {
+    mapel: teksAman(d.mapel, 100), topik: teksAman(d.topik, 200), tp: teksAman(d.tp, 3000), catatan: teksAman(d.catatan, 600),
+    kelas: teksAman(d.kelas || 'V', 30) || 'V', model: teksAman(d.model, 60),
+    pertemuan: Math.min(10, Math.max(1, parseInt(d.pertemuan, 10) || 1)), jp: Math.min(8, Math.max(1, parseInt(d.jp, 10) || 2)),
+    format: d.format === 'klasik' ? 'klasik' : 'mendalam'
+  };
+  if (!data.mapel) return { status: 'error', message: 'Mata pelajaran wajib diisi.' };
+  if (data.tp.length < 10) return { status: 'error', message: 'Tujuan Pembelajaran (TP) wajib diisi (minimal satu kalimat).' };
+  if (!gemKey()) return { status: 'error', message: 'Kunci API Gemini belum dipasang. Buka Apps Script > Setelan Proyek > Properti skrip, lalu tambah GEMINI_API_KEY.' };
+  if (!cekBatasHarianGemini()) return { status: 'error', message: 'Batas pembuatan modul hari ini sudah tercapai. Coba lagi besok, atau naikkan GEMINI_BATAS_HARIAN di Properti skrip.' };
+  let diag = '';
+  if (d.pakaiDiagnostik) { try { diag = ringkasanDiagnostikUntukModul(); } catch (e) { diag = ''; } }
+  const hasil = panggilGemini(susunPromptModulAjar(data, diag));
+  if (!hasil.ok) return { status: 'error', message: hasil.message };
+  return { status: 'success', text: hasil.text, terpotong: !!hasil.terpotong, model: hasil.model, pakaiDiagnostik: !!diag };
+}
+
+function getSheetModulAjar(ss, buat) {
+  let sh = ss.getSheetByName(SHEET_MODUL_AJAR);
+  if (!sh && buat) {
+    sh = ss.insertSheet(SHEET_MODUL_AJAR);
+    sh.appendRow(['ID', 'Waktu', 'Judul', 'Mapel', 'Kelas', 'TP', 'Alokasi', 'Isi_Markdown']);
+    sh.getRange(1, 1, 1, 8).setFontWeight('bold').setBackground('#ede9fe');
+    sh.setFrozenRows(1);
+    sh.getRange(2, 1, 998, 8).setNumberFormat('@');
+  }
+  return sh;
+}
+
+function simpanModulAjar(username, password, d) {
+  if (!verifikasiGuru(username, password)) return { status: 'error', message: 'Akses ditolak.' };
+  if (!d || !String(d.isi || '').trim()) return { status: 'error', message: 'Isi modul kosong.' };
+  const isi = String(d.isi);
+  if (isi.length > 48000) return { status: 'error', message: 'Modul terlalu panjang untuk disimpan di satu sel Sheet (maks 48.000 karakter). Persingkat dulu.' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = getSheetModulAjar(getDbSpreadsheet(), true);
+    const bersih = (v, m) => teksAman(v, m).replace(/^[=+\\-@]+/, '');
+    let id = teksAman(d.id, 60);
+    let baris = 0;
+    if (id && sh.getLastRow() >= 2) {
+      const ids = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getDisplayValues();
+      for (let i = 0; i < ids.length; i++) { if (String(ids[i][0]) === id) { baris = i + 2; break; } }
+    }
+    if (!baris) { id = 'MA-' + Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyyMMddHHmmss') + '-' + Math.floor(Math.random() * 900 + 100); baris = Math.max(sh.getLastRow(), 1) + 1; }
+    const waktu = Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyy-MM-dd HH:mm:ss');
+    sh.getRange(baris, 1, 1, 8).setNumberFormat('@').setValues([[id, waktu, bersih(d.judul || 'Modul Ajar', 150), bersih(d.mapel, 100), bersih(d.kelas, 30), bersih(d.tp, 1500), bersih(d.alokasi, 60), isi]]);
+    return { status: 'success', id: id, message: 'Modul ajar disimpan.' };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function listModulAjar(username, password) {
+  if (!verifikasiGuru(username, password)) return { status: 'error', message: 'Akses ditolak.', items: [] };
+  const sh = getSheetModulAjar(getDbSpreadsheet(), false);
+  const items = [];
+  if (sh && sh.getLastRow() >= 2) {
+    sh.getRange(2, 1, sh.getLastRow() - 1, 5).getDisplayValues().forEach(r => { if (r[0]) items.push({ id: r[0], waktu: r[1], judul: r[2], mapel: r[3], kelas: r[4] }); });
+  }
+  items.reverse();
+  return { status: 'success', items: items };
+}
+
+function getModulAjar(username, password, id) {
+  if (!verifikasiGuru(username, password)) return { status: 'error', message: 'Akses ditolak.' };
+  const sh = getSheetModulAjar(getDbSpreadsheet(), false);
+  if (sh && sh.getLastRow() >= 2) {
+    const v = sh.getRange(2, 1, sh.getLastRow() - 1, 8).getDisplayValues();
+    for (let i = 0; i < v.length; i++) {
+      if (String(v[i][0]) === String(id)) return { status: 'success', item: { id: v[i][0], waktu: v[i][1], judul: v[i][2], mapel: v[i][3], kelas: v[i][4], tp: v[i][5], alokasi: v[i][6], isi: v[i][7] } };
+    }
+  }
+  return { status: 'error', message: 'Modul tidak ditemukan.' };
+}
+
+function hapusModulAjar(username, password, id) {
+  if (!verifikasiGuru(username, password)) return { status: 'error', message: 'Akses ditolak.' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = getSheetModulAjar(getDbSpreadsheet(), false);
+    if (sh && sh.getLastRow() >= 2) {
+      const ids = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getDisplayValues();
+      for (let i = 0; i < ids.length; i++) { if (String(ids[i][0]) === String(id)) { sh.deleteRow(i + 2); return { status: 'success', message: 'Modul dihapus.' }; } }
+    }
+    return { status: 'error', message: 'Modul tidak ditemukan.' };
   } finally {
     lock.releaseLock();
   }
